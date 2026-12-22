@@ -360,13 +360,90 @@
   }
 
   /* Dialog buttons */
-  dialog::part(dialog-button) {
+  /* ::part() has no effect in user stylesheets, so match the button inside the dialog directly */
+  button[part~="dialog-button"]:not(.ghost) {
     --button-background-color: #363a4f !important;
     --button-background-color-hover: #494d64 !important;
     --button-background-color-active: #5b6078 !important;
     --button-background-color-primary: #91d7e3 !important;
     --button-background-color-primary-hover: rgb(166, 222, 232) !important;
     --button-background-color-primary-active: rgb(145, 194, 227) !important;
+  }
+
+  /* Checkboxes and radio buttons in menus: Linux draws these natively in grey */
+  @media (-moz-platform: linux) {
+    menuitem:is([type="checkbox"], [type="radio"], [checked]) > .menu-icon {
+      appearance: none !important;
+      background-color: #363a4f !important;
+      border: 1px solid #5b6078 !important;
+      border-radius: 4px !important;
+    }
+
+    menuitem[type="radio"] > .menu-icon {
+      border-radius: 50% !important;
+    }
+
+    menuitem[checked] > .menu-icon {
+      -moz-context-properties: fill !important;
+      fill: #181926 !important;
+      background: #91d7e3 url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+      border-color: #91d7e3 !important;
+    }
+
+    menuitem[type="radio"][checked] > .menu-icon {
+      background: radial-gradient(circle, #181926 0 3px, #91d7e3 3.5px) !important;
+    }
+
+    /* Keep the box visible on the accent-colored hovered row */
+    menuitem[checked][_moz-menuactive] > .menu-icon {
+      border-color: #181926 !important;
+    }
+  }
+
+  /* Dropdowns */
+  menulist:not([native]) {
+    background-color: #363a4f !important;
+    color: #cad3f5 !important;
+  }
+
+  menulist:not([native]):hover {
+    background-color: #494d64 !important;
+  }
+
+  /* Highlighted text */
+  ::selection {
+    background-color: #91d7e3 !important;
+    color: #181926 !important;
+  }
+
+  /* Navigation glyphs at the top of the window */
+  :is(#nav-bar, #zen-sidebar-top-buttons, #PersonalToolbar) * {
+    --toolbarbutton-icon-fill: #cad3f5 !important;
+  }
+
+  /* Site panel: accent circle when a setting is on, neutral when it is off */
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon) {
+    fill: #cad3f5 !important;
+  }
+
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon)::before {
+    background: #494d64 !important;
+    opacity: 1 !important;
+  }
+
+  :is(.permission-popup-permission-item[state="allow"], .permission-popup-boost-item[state="enabled"])
+    :is(.permission-popup-permission-icon, .permission-popup-boost-icon) {
+    fill: #181926 !important;
+  }
+
+  :is(.permission-popup-permission-item[state="allow"], .permission-popup-boost-item[state="enabled"])
+    :is(.permission-popup-permission-icon, .permission-popup-boost-icon)::before,
+  #zen-site-data-header toolbarbutton.active::before {
+    background: #91d7e3 !important;
+  }
+
+  #zen-site-data-header toolbarbutton.active {
+    color: #181926 !important;
   }
 
   /* Find bar checkboxes */
@@ -422,6 +499,10 @@
     --zen-settings-art-key-face: #363a4f !important;
     --zen-settings-art-key-edge: #91d7e3 !important;
     --zen-settings-art-key-color: #91d7e3 !important;
+  }
+
+  .zen-settings-category[aria-selected="true"] {
+    color: #91d7e3 !important;
   }
 
   .zen-settings-button-primary {

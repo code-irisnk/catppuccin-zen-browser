@@ -138,6 +138,76 @@
     }
   }
 
+  /* No accent bar beside the selected page. Set on the element, because it redefines the width itself */
+  @-moz-document url-prefix("about:") {
+    moz-page-nav-button,
+    moz-page-nav-button * {
+      --page-nav-button-indicator-width: 0px !important;
+    }
+  }
+
+  /* Dialogs opened from Settings, such as Update History. These are chrome:// pages in a frame */
+  @-moz-document url-prefix("chrome://") {
+    :root {
+      --text-color: #cdd6f4 !important;
+      --background-color-canvas: #1e1e2e !important;
+      --background-color-box: #181825 !important;
+      --input-background-color: #313244 !important;
+      --input-text-color: #cdd6f4 !important;
+      --border-color: #45475a !important;
+      --border-color-interactive: #585b70 !important;
+      --color-accent-primary: #94e2d5 !important;
+      --link-color: #94e2d5 !important;
+    }
+
+    :root:has(> dialog),
+    dialog {
+      background-color: #1e1e2e !important;
+      color: #cdd6f4 !important;
+    }
+
+    dialog :is(richlistbox, listbox, tree) {
+      background-color: #181825 !important;
+      border: 1px solid #45475a !important;
+      border-radius: 8px !important;
+      color: #cdd6f4 !important;
+    }
+
+    richlistbox > richlistitem[selected="true"] {
+      background-color: #94e2d5 !important;
+      color: #11111b !important;
+    }
+
+    /* ::part() has no effect in user stylesheets, so match the button inside the dialog directly */
+    button[part~="dialog-button"]:not(.ghost) {
+      --button-background-color: #313244 !important;
+      --button-background-color-hover: #45475a !important;
+      --button-background-color-active: #585b70 !important;
+      --button-text-color: #cdd6f4 !important;
+      --button-text-color-hover: #cdd6f4 !important;
+      --button-text-color-active: #cdd6f4 !important;
+      --button-background-color-primary: #94e2d5 !important;
+      --button-background-color-primary-hover: rgb(169, 231, 221) !important;
+      --button-background-color-primary-active: rgb(148, 219, 226) !important;
+      --button-text-color-primary: #11111b !important;
+      --button-text-color-primary-hover: #11111b !important;
+      --button-text-color-primary-active: #11111b !important;
+    }
+
+    ::selection {
+      background-color: #94e2d5 !important;
+      color: #11111b !important;
+    }
+  }
+
+  /* Highlighted text */
+  @-moz-document url-prefix("about:") {
+    ::selection {
+      background-color: #94e2d5 !important;
+      color: #11111b !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -228,6 +298,7 @@
   @-moz-document url-prefix("about:preferences") {
     :root, :host {
       --zen-colors-tertiary: #181825 !important;
+      --zen-preferences-button-background: #313244 !important;
       --link-color: #94e2d5 !important;
       --link-color-hover: rgb(169, 231, 221) !important;
       --zen-colors-primary: #313244 !important;
@@ -261,6 +332,15 @@
       background: #181825 !important;
       padding: 1.6rem !important;
       border-radius: 8px !important;
+    }
+
+    groupbox button:not([disabled]):hover {
+      background-color: #45475a !important;
+    }
+
+    /* Same color as the page inside, so the dialog has no thick frame */
+    .dialogBox {
+      background-color: #1e1e2e !important;
     }
 
     /* No rule for plain "button": it also matches the unrounded wrapper inside moz-button and the track of

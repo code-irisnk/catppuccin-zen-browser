@@ -370,13 +370,90 @@ whiskers:
   }
 
   /* Dialog buttons */
-  dialog::part(dialog-button) {
+  /* ::part() has no effect in user stylesheets, so match the button inside the dialog directly */
+  button[part~="dialog-button"]:not(.ghost) {
     --button-background-color: #{{ surface0.hex }} !important;
     --button-background-color-hover: #{{ surface1.hex }} !important;
     --button-background-color-active: #{{ surface2.hex }} !important;
     --button-background-color-primary: #{{ palette[accent].hex }} !important;
     --button-background-color-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
     --button-background-color-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+  }
+
+  /* Checkboxes and radio buttons in menus: Linux draws these natively in grey */
+  @media (-moz-platform: linux) {
+    menuitem:is([type="checkbox"], [type="radio"], [checked]) > .menu-icon {
+      appearance: none !important;
+      background-color: #{{ surface0.hex }} !important;
+      border: 1px solid #{{ surface2.hex }} !important;
+      border-radius: 4px !important;
+    }
+
+    menuitem[type="radio"] > .menu-icon {
+      border-radius: 50% !important;
+    }
+
+    menuitem[checked] > .menu-icon {
+      -moz-context-properties: fill !important;
+      fill: #{{ crust.hex }} !important;
+      background: #{{ palette[accent].hex }} url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+      border-color: #{{ palette[accent].hex }} !important;
+    }
+
+    menuitem[type="radio"][checked] > .menu-icon {
+      background: radial-gradient(circle, #{{ crust.hex }} 0 3px, #{{ palette[accent].hex }} 3.5px) !important;
+    }
+
+    /* Keep the box visible on the accent-colored hovered row */
+    menuitem[checked][_moz-menuactive] > .menu-icon {
+      border-color: #{{ crust.hex }} !important;
+    }
+  }
+
+  /* Dropdowns */
+  menulist:not([native]) {
+    background-color: #{{ surface0.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  menulist:not([native]):hover {
+    background-color: #{{ surface1.hex }} !important;
+  }
+
+  /* Highlighted text */
+  ::selection {
+    background-color: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* Navigation glyphs at the top of the window */
+  :is(#nav-bar, #zen-sidebar-top-buttons, #PersonalToolbar) * {
+    --toolbarbutton-icon-fill: #{{ text.hex }} !important;
+  }
+
+  /* Site panel: accent circle when a setting is on, neutral when it is off */
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon) {
+    fill: #{{ text.hex }} !important;
+  }
+
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon)::before {
+    background: #{{ surface1.hex }} !important;
+    opacity: 1 !important;
+  }
+
+  :is(.permission-popup-permission-item[state="allow"], .permission-popup-boost-item[state="enabled"])
+    :is(.permission-popup-permission-icon, .permission-popup-boost-icon) {
+    fill: #{{ crust.hex }} !important;
+  }
+
+  :is(.permission-popup-permission-item[state="allow"], .permission-popup-boost-item[state="enabled"])
+    :is(.permission-popup-permission-icon, .permission-popup-boost-icon)::before,
+  #zen-site-data-header toolbarbutton.active::before {
+    background: #{{ palette[accent].hex }} !important;
+  }
+
+  #zen-site-data-header toolbarbutton.active {
+    color: #{{ crust.hex }} !important;
   }
 
   /* Find bar checkboxes */
@@ -432,6 +509,10 @@ whiskers:
     --zen-settings-art-key-face: #{{ surface0.hex }} !important;
     --zen-settings-art-key-edge: #{{ palette[accent].hex }} !important;
     --zen-settings-art-key-color: #{{ palette[accent].hex }} !important;
+  }
+
+  .zen-settings-category[aria-selected="true"] {
+    color: #{{ palette[accent].hex }} !important;
   }
 
   .zen-settings-button-primary {

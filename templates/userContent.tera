@@ -148,6 +148,76 @@ whiskers:
     }
   }
 
+  /* No accent bar beside the selected page. Set on the element, because it redefines the width itself */
+  @-moz-document url-prefix("about:") {
+    moz-page-nav-button,
+    moz-page-nav-button * {
+      --page-nav-button-indicator-width: 0px !important;
+    }
+  }
+
+  /* Dialogs opened from Settings, such as Update History. These are chrome:// pages in a frame */
+  @-moz-document url-prefix("chrome://") {
+    :root {
+      --text-color: #{{ text.hex }} !important;
+      --background-color-canvas: #{{ base.hex }} !important;
+      --background-color-box: #{{ mantle.hex }} !important;
+      --input-background-color: #{{ surface0.hex }} !important;
+      --input-text-color: #{{ text.hex }} !important;
+      --border-color: #{{ surface1.hex }} !important;
+      --border-color-interactive: #{{ surface2.hex }} !important;
+      --color-accent-primary: #{{ palette[accent].hex }} !important;
+      --link-color: #{{ palette[accent].hex }} !important;
+    }
+
+    :root:has(> dialog),
+    dialog {
+      background-color: #{{ base.hex }} !important;
+      color: #{{ text.hex }} !important;
+    }
+
+    dialog :is(richlistbox, listbox, tree) {
+      background-color: #{{ mantle.hex }} !important;
+      border: 1px solid #{{ surface1.hex }} !important;
+      border-radius: 8px !important;
+      color: #{{ text.hex }} !important;
+    }
+
+    richlistbox > richlistitem[selected="true"] {
+      background-color: #{{ palette[accent].hex }} !important;
+      color: #{{ crust.hex }} !important;
+    }
+
+    /* ::part() has no effect in user stylesheets, so match the button inside the dialog directly */
+    button[part~="dialog-button"]:not(.ghost) {
+      --button-background-color: #{{ surface0.hex }} !important;
+      --button-background-color-hover: #{{ surface1.hex }} !important;
+      --button-background-color-active: #{{ surface2.hex }} !important;
+      --button-text-color: #{{ text.hex }} !important;
+      --button-text-color-hover: #{{ text.hex }} !important;
+      --button-text-color-active: #{{ text.hex }} !important;
+      --button-background-color-primary: #{{ palette[accent].hex }} !important;
+      --button-background-color-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+      --button-background-color-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+      --button-text-color-primary: #{{ crust.hex }} !important;
+      --button-text-color-primary-hover: #{{ crust.hex }} !important;
+      --button-text-color-primary-active: #{{ crust.hex }} !important;
+    }
+
+    ::selection {
+      background-color: #{{ palette[accent].hex }} !important;
+      color: #{{ crust.hex }} !important;
+    }
+  }
+
+  /* Highlighted text */
+  @-moz-document url-prefix("about:") {
+    ::selection {
+      background-color: #{{ palette[accent].hex }} !important;
+      color: #{{ crust.hex }} !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -238,6 +308,7 @@ whiskers:
   @-moz-document url-prefix("about:preferences") {
     :root, :host {
       --zen-colors-tertiary: #{{ mantle.hex }} !important;
+      --zen-preferences-button-background: #{{ surface0.hex }} !important;
       --link-color: #{{ palette[accent].hex }} !important;
       --link-color-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
       --zen-colors-primary: #{{ surface0.hex }} !important;
@@ -271,6 +342,15 @@ whiskers:
       background: #{{ mantle.hex }} !important;
       padding: 1.6rem !important;
       border-radius: 8px !important;
+    }
+
+    groupbox button:not([disabled]):hover {
+      background-color: #{{ surface1.hex }} !important;
+    }
+
+    /* Same color as the page inside, so the dialog has no thick frame */
+    .dialogBox {
+      background-color: #{{ base.hex }} !important;
     }
 
     /* No rule for plain "button": it also matches the unrounded wrapper inside moz-button and the track of
