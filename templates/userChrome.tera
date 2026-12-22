@@ -22,8 +22,11 @@ whiskers:
     --zen-colors-border: #{{ palette[accent].hex }} !important;
     --toolbarbutton-icon-fill: #{{ palette[accent].hex }} !important;
     --lwt-text-color: #{{ text.hex }} !important;
-    --toolbar-field-color: #{{ text.hex }} !important;
-    --tab-selected-textcolor: {{ palette[accent] | mix(color=text, amount=0.5) | css_rgb}} !important;
+    --toolbar-field-text-color: #{{ text.hex }} !important;
+    --toolbar-field-text-color-focus: #{{ text.hex }} !important;
+    --toolbar-field-background-color: #{{ base.hex }} !important;
+    --toolbar-field-background-color-focus: #{{ base.hex }} !important;
+    --tab-text-color-selected: {{ palette[accent] | mix(color=text, amount=0.5) | css_rgb}} !important;
     --toolbar-field-focus-color: #{{ text.hex }} !important;
     --toolbar-color: #{{ text.hex }} !important;
     --newtab-text-primary-color: #{{ text.hex }} !important;
@@ -31,21 +34,41 @@ whiskers:
     --arrowpanel-background: #{{ base.hex }} !important;
     --zen-dialog-background: #{{ base.hex }} !important;
     --sidebar-text-color: #{{ text.hex }} !important;
-    --lwt-sidebar-text-color: #{{ text.hex }} !important;
-    --lwt-sidebar-background-color: #{{ crust.hex }} !important;
-    --toolbar-bgcolor: #{{ mantle.hex }} !important;
+    --sidebar-background-color: #{{ crust.hex }} !important;
+    --toolbar-background-color: #{{ mantle.hex }} !important;
     --newtab-background-color: #{{ base.hex }} !important;
-    --zen-themed-toolbar-bg: #{{ mantle.hex }} !important;
     --zen-main-browser-background: #{{ mantle.hex }} !important;
-    --toolbox-bgcolor-inactive: #{{ mantle.hex }} !important;
+    --toolbox-background-color-inactive: #{{ mantle.hex }} !important;
     --zen-themed-toolbar-bg-transparent: #{{ mantle.hex }} !important;
     --zen-branding-bg: #{{ base.hex }} !important;
     --urlbarview-separator-color: #{{ surface0.hex }} !important;
     --toolbarbutton-hover-background: #{{ surface0.hex }} !important;
-    --toolbarbutton-active-background: #{{ surface1.hex }} !important;
     --toolbarbutton-background-color-hover: #{{ surface0.hex }} !important;
     --toolbarbutton-background-color-active: #{{ surface1.hex }} !important;
-    --zen-toolbar-element-bg-hover: #{{ surface0.hex }} !important;
+    --zen-toolbar-element-bg: #{{ surface0.hex }} !important;
+    --zen-toolbar-element-bg-hover: #{{ surface1.hex }} !important;
+    --zen-raised-button-background: #{{ surface0.hex }} !important;
+    --zen-raised-button-background-hover: #{{ surface1.hex }} !important;
+    --zen-compact-mode-toolbar-background: #{{ mantle.hex }} !important;
+    --zen-glance-button-background-base: #{{ surface0.hex }} !important;
+    --zen-glance-button-hover-background: #{{ surface1.hex }} !important;
+    --zen-library-tab-toggle-background: #{{ surface0.hex }} !important;
+    --zen-library-tab-toggle-background-hover: #{{ surface1.hex }} !important;
+    --zen-bookmark-panel-favicon-container-background: #{{ crust.hex }} !important;
+    --zen-dialog-border-color: #{{ surface1.hex }} !important;
+    --zen-statuspanel-border-color: #{{ surface1.hex }} !important;
+    --zen-tabs-essential-glance-tab-background: #{{ surface1.hex }} !important;
+    --panel-background-color: #{{ base.hex }} !important;
+    --panel-text-color: #{{ text.hex }} !important;
+    --panel-border-color: #{{ surface1.hex }} !important;
+    --panel-separator-color: #{{ surface0.hex }} !important;
+    --chrome-content-separator-color: #{{ surface0.hex }} !important;
+    --border-color-interactive: #{{ surface2.hex }} !important;
+    --input-border-color: #{{ surface2.hex }} !important;
+    --color-accent-primary: #{{ palette[accent].hex }} !important;
+    --color-accent-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --color-accent-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+    --button-text-color-primary: #{{ crust.hex }} !important;
   }
 
   #tabs-newtab-button,
@@ -126,11 +149,6 @@ whiskers:
     color: #{{ crust.hex }} !important;
   }
 
-  .content-shortcuts {
-    background-color: #{{ base.hex }} !important;
-    border-color: #{{ palette[accent].hex }} !important;
-  }
-
   .urlbarView-url {
     color: #{{ palette[accent].hex }} !important;
   }
@@ -165,7 +183,8 @@ whiskers:
     --identity-icon-color: #{{ blue.hex }} !important;
   }
 
-  .identity-color-turquoise {
+  .identity-color-turquoise,
+  .identity-color-cyan {
     --identity-tab-color: #{{ teal.hex }} !important;
     --identity-icon-color: #{{ teal.hex }} !important;
   }
@@ -195,9 +214,15 @@ whiskers:
     --identity-icon-color: #{{ pink.hex }} !important;
   }
 
-  .identity-color-purple {
+  .identity-color-purple,
+  .identity-color-violet {
     --identity-tab-color: #{{ mauve.hex }} !important;
     --identity-icon-color: #{{ mauve.hex }} !important;
+  }
+
+  .identity-color-gray {
+    --identity-tab-color: #{{ overlay1.hex }} !important;
+    --identity-icon-color: #{{ overlay1.hex }} !important;
   }
 
   #navigator-toolbox {
@@ -304,5 +329,121 @@ whiskers:
 
   .zen-library-row-actions moz-toggle {
     --toggle-dot-background-color: #{{ text.hex }} !important;
+  }
+
+  /* Selected address bar suggestion: accent fill, Zen's default is a faint
+   * tint that leaves the dark text unreadable */
+  .urlbarView .urlbarView-row[selected] {
+    --zen-selected-color: #{{ palette[accent].hex }} !important;
+    --zen-urlbar-selected-favicon-background: #{{ base.hex }} !important;
+    background-color: #{{ palette[accent].hex }} !important;
+  }
+
+  .urlbarView .urlbarView-row[selected] .urlbarView-shortcutContent {
+    color: #{{ text.hex }} !important;
+    fill: #{{ text.hex }} !important;
+  }
+
+  /* Menus: Zen highlights the hovered item with the system accent */
+  menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled]),
+  menupopup > menugroup > menuitem[_moz-menuactive]:not([disabled]) {
+    --menuitem-icon-fill: #{{ crust.hex }} !important;
+    background-color: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  menupopup > :is(menu, menuitem)[_moz-menuactive][disabled] {
+    background-color: #{{ surface0.hex }} !important;
+  }
+
+  richlistbox > richlistitem[selected="true"],
+  :is(menu, menuitem, toolbarbutton).bookmark-item[dragover-into="true"] {
+    background-color: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* Active tab, including essentials and split groups */
+  zen-workspace,
+  .tabbrowser-tab[zen-essential="true"],
+  tab-group[split-view-group][zen-essential="true"] {
+    --tab-background-color-selected: #{{ surface0.hex }} !important;
+  }
+
+  /* Dialog buttons */
+  dialog::part(dialog-button) {
+    --button-background-color: #{{ surface0.hex }} !important;
+    --button-background-color-hover: #{{ surface1.hex }} !important;
+    --button-background-color-active: #{{ surface2.hex }} !important;
+    --button-background-color-primary: #{{ palette[accent].hex }} !important;
+    --button-background-color-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --button-background-color-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+  }
+
+  /* Find bar checkboxes */
+  findbar checkbox .checkbox-check {
+    appearance: none !important;
+    background-color: #{{ surface0.hex }} !important;
+    border: 1px solid #{{ surface2.hex }} !important;
+  }
+
+  findbar checkbox[checked] .checkbox-check {
+    background-color: #{{ palette[accent].hex }} !important;
+    border-color: #{{ palette[accent].hex }} !important;
+    fill: #{{ crust.hex }} !important;
+  }
+
+  /* Little Zen: "Open in" button and first-run notice */
+  :root {
+    --zen-little-window-open-background: #{{ base.hex }} !important;
+    --zen-little-window-open-color: #{{ text.hex }} !important;
+    --zen-little-window-open-muted-color: #{{ subtext0.hex }} !important;
+    --zen-little-window-open-shortcut-background: #{{ surface0.hex }} !important;
+    --zen-little-window-open-shortcut-color: #{{ subtext0.hex }} !important;
+    --zen-little-window-open-space-color: #{{ palette[accent].hex }} !important;
+  }
+
+  #zen-little-window-intro {
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* Settings window */
+  :root {
+    --zen-settings-background: #{{ base.hex }} !important;
+    --zen-settings-sidebar-background: #{{ mantle.hex }} !important;
+    --zen-settings-sidebar-translucent-background: #{{ mantle.hex }} !important;
+    --zen-settings-main-mica-background: #{{ base.hex }} !important;
+    --zen-settings-sticky-background: #{{ mantle.hex }} !important;
+    --zen-settings-card-background: #{{ mantle.hex }} !important;
+    --zen-settings-hover-background: #{{ surface0.hex }} !important;
+    --zen-settings-button-background: #{{ surface0.hex }} !important;
+    --zen-settings-button-background-hover: #{{ surface1.hex }} !important;
+    --zen-settings-primary-background-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --zen-settings-separator-color: #{{ surface0.hex }} !important;
+    --zen-settings-sidebar-border-color: #{{ surface0.hex }} !important;
+    --zen-settings-text-color: #{{ text.hex }} !important;
+    --zen-settings-muted-color: #{{ subtext0.hex }} !important;
+    --zen-settings-subtitle-color: #{{ subtext1.hex }} !important;
+    --zen-settings-success-color: #{{ green.hex }} !important;
+    --zen-settings-warning-color: #{{ yellow.hex }} !important;
+    --zen-settings-heart-color: #{{ red.hex }} !important;
+    --zen-settings-win-card-background: #{{ mantle.hex }} !important;
+    --zen-settings-win-card-border: #{{ surface0.hex }} !important;
+    --zen-settings-win-tile-background: #{{ mantle.hex }} !important;
+    --zen-settings-art-key-face: #{{ surface0.hex }} !important;
+    --zen-settings-art-key-edge: #{{ palette[accent].hex }} !important;
+    --zen-settings-art-key-color: #{{ palette[accent].hex }} !important;
+  }
+
+  .zen-settings-button-primary {
+    background: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  .zen-settings-button-primary:hover {
+    background: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+  }
+
+  .zen-settings-layout-option[aria-checked="true"] > img {
+    outline-color: #{{ palette[accent].hex }} !important;
   }
 }

@@ -15,7 +15,6 @@ whiskers:
   /* Common variables affecting all pages */
   @-moz-document url-prefix("about:") {
     :root, :host {
-      --in-content-page-color: #{{ text.hex }} !important;
       --text-color: #{{ text.hex }} !important;
       --input-text-color: #{{ text.hex }} !important;
       --button-text-color: #{{ text.hex }} !important;
@@ -29,9 +28,8 @@ whiskers:
       --color-accent-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
       --color-accent-primary-active: {{ palette[accent] | add(hue=15) | css_rgb}} !important;
       background-color: #{{ base.hex }} !important;
-      --in-content-page-background: #{{ base.hex }} !important;
       --promo-background-color: #{{ surface0.hex }} !important;
-      --input-text-background-color: #{{ surface0.hex }} !important;
+      --input-background-color: #{{ surface0.hex }} !important;
       --background-color-box: #{{ surface0.hex }} !important;
       --background-color-canvas: #{{ crust.hex }} !important;
       --background-color-box-info: #{{ crust.hex }} !important;
@@ -46,21 +44,16 @@ whiskers:
       --button-background-color: #{{ surface0.hex }} !important;
       --button-background-color-hover: #{{ surface1.hex }} !important;
       --button-background-color-active: #{{ surface2.hex }} !important;
+      --button-border-radius: 8px !important;
+      --input-border-radius: 8px !important;
       --in-content-button-background: #{{ surface0.hex }} !important;
-      --in-content-button-background-hover: #{{ surface1.hex }} !important;
-      --in-content-button-background-active: #{{ surface2.hex }} !important;
       --in-content-primary-button-background: #{{ palette[accent].hex }} !important;
       --in-content-primary-button-background-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
       --in-content-primary-button-background-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
       --in-content-primary-button-text-color: #{{ crust.hex }} !important;
-      --in-content-primary-button-text-color-hover: #{{ crust.hex }} !important;
-      --in-content-primary-button-text-color-active: #{{ crust.hex }} !important;
 
-      /* Selected and hovered items (category lists, rows) */
-      --in-content-item-selected: #{{ surface0.hex }} !important;
-      --in-content-item-hover: #{{ surface0.hex }} !important;
-      --in-content-item-hover-text: #{{ text.hex }} !important;
-      --in-content-item-selected-text: #{{ text.hex }} !important;
+      /* Hovered rows */
+      --background-color-list-item-hover: #{{ surface0.hex }} !important;
 
       /* Panels and focused fields */
       --panel-background-color: #{{ base.hex }} !important;
@@ -86,8 +79,6 @@ whiskers:
       --table-border-color: #{{ surface1.hex }} !important;
       --input-border-color: #{{ surface2.hex }} !important;
       --zen-input-border-color: #{{ surface2.hex }} !important;
-      --input-text-border-color: #{{ surface2.hex }} !important;
-      --input-text-border-color-disabled: #{{ surface1.hex }} !important;
       --panel-border-color: #{{ surface2.hex }} !important;
       --popup-border-color: #{{ surface2.hex }} !important;
       --panel-separator-color: #{{ surface1.hex }} !important;
@@ -140,6 +131,23 @@ whiskers:
     }
   }
 
+  /* Toggles. Set on the element, because Zen redefines these on moz-toggle itself */
+  @-moz-document url-prefix("about:") {
+    moz-toggle {
+      --toggle-background-color: #{{ surface0.hex }} !important;
+      --toggle-background-color-hover: #{{ surface1.hex }} !important;
+      --toggle-background-color-active: #{{ surface2.hex }} !important;
+      --toggle-border-color: #{{ overlay0.hex }} !important;
+      --toggle-dot-background-color: #{{ subtext0.hex }} !important;
+      --toggle-dot-background-color-hover: #{{ text.hex }} !important;
+      --toggle-dot-background-color-active: #{{ text.hex }} !important;
+      --toggle-background-color-pressed: #{{ palette[accent].hex }} !important;
+      --toggle-background-color-pressed-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+      --toggle-background-color-pressed-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+      --toggle-dot-background-color-on-pressed: #{{ crust.hex }} !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -148,6 +156,8 @@ whiskers:
       box-sizing: border-box !important;
       width: var(--checkbox-size, 16px) !important;
       height: var(--checkbox-size, 16px) !important;
+      /* A checkbox nested under a toggle inherits the toggle's width */
+      min-width: 0 !important;
       background-color: #{{ surface0.hex }} !important;
       border: 1px solid #{{ surface2.hex }} !important;
       border-radius: 4px !important;
@@ -228,15 +238,13 @@ whiskers:
   @-moz-document url-prefix("about:preferences") {
     :root, :host {
       --zen-colors-tertiary: #{{ mantle.hex }} !important;
-      --in-content-text-color: #{{ text.hex }} !important;
       --link-color: #{{ palette[accent].hex }} !important;
       --link-color-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
       --zen-colors-primary: #{{ surface0.hex }} !important;
-      --in-content-box-background: #{{ surface0.hex }} !important;
       --zen-primary-color: #{{ palette[accent].hex }} !important;
 
       --promo-background-color: #{{ surface0.hex }} !important;
-      --input-text-background-color: #{{ surface0.hex }} !important;
+      --input-background-color: #{{ surface0.hex }} !important;
       --background-color-box: #{{ surface0.hex }} !important;
       --background-color-canvas: #{{ base.hex }} !important;
       --background-color-box-info: #{{ mantle.hex }} !important;
@@ -244,13 +252,10 @@ whiskers:
       --table-row-background-color-alternate: #{{ base.hex }} !important;
     }
 
-    /* Text fields, including "Find in Settings", match the Base page background */
-    #input {
+    /* Text fields, including "Find in Settings", match the Base page background.
+     * Checkboxes, radios and toggles share the id, and must keep their own colors */
+    :is(input, textarea)#input:not([type="checkbox"], [type="radio"]) {
       background-color: #{{ base.hex }} !important;
-    }
-
-    .container {
-      background-color: #{{ surface0.hex }} !important;
     }
 
     /* Cards are Mantle; rows inside them match the card and light up on hover */
@@ -268,7 +273,8 @@ whiskers:
       border-radius: 8px !important;
     }
 
-    button,
+    /* No rule for plain "button": it also matches the unrounded wrapper inside moz-button and the track of
+     * moz-toggle. Buttons get their color from --button-background-color */
     groupbox menulist {
       background: #{{ surface0.hex }} !important;
       color: #{{ text.hex }} !important;
@@ -283,7 +289,8 @@ whiskers:
       --identity-icon-color: #{{ blue.hex }} !important;
     }
 
-    .identity-color-turquoise {
+    .identity-color-turquoise,
+    .identity-color-cyan {
       --identity-tab-color: #{{ teal.hex }} !important;
       --identity-icon-color: #{{ teal.hex }} !important;
     }
@@ -313,9 +320,15 @@ whiskers:
       --identity-icon-color: #{{ pink.hex }} !important;
     }
 
-    .identity-color-purple {
+    .identity-color-purple,
+    .identity-color-violet {
       --identity-tab-color: #{{ mauve.hex }} !important;
       --identity-icon-color: #{{ mauve.hex }} !important;
+    }
+
+    .identity-color-gray {
+      --identity-tab-color: #{{ overlay1.hex }} !important;
+      --identity-icon-color: #{{ overlay1.hex }} !important;
     }
   }
 
@@ -381,7 +394,6 @@ whiskers:
     }
 
     :root {
-      --zen-dark-color-mix-base: #{{ mantle.hex }} !important;
       --background-color-box: #{{ base.hex }} !important;
     }
   }
@@ -391,12 +403,11 @@ whiskers:
     :root {
       --zen-primary-color: #{{ base.hex }} !important;
       --social-color: #{{ mauve.hex }} !important;
-      --coockie-color: #{{ sky.hex }} !important;
+      --cookie-color: #{{ sky.hex }} !important;
       --fingerprinter-color: #{{ yellow.hex }} !important;
       --cryptominer-color: #{{ lavender.hex }} !important;
       --tracker-color: #{{ green.hex }} !important;
       --in-content-primary-button-background-hover: {{ surface1 | add(lightness=5) | css_rgb }} !important;
-      --in-content-primary-button-text-color-hover: #{{ text.hex }} !important;
       --in-content-primary-button-background: #{{ surface1.hex }} !important;
       --in-content-primary-button-text-color: #{{ text.hex }} !important;
     }

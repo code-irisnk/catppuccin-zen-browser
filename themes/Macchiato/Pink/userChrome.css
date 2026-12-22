@@ -12,8 +12,11 @@
     --zen-colors-border: #f5bde6 !important;
     --toolbarbutton-icon-fill: #f5bde6 !important;
     --lwt-text-color: #cad3f5 !important;
-    --toolbar-field-color: #cad3f5 !important;
-    --tab-selected-textcolor: rgb(224, 200, 237) !important;
+    --toolbar-field-text-color: #cad3f5 !important;
+    --toolbar-field-text-color-focus: #cad3f5 !important;
+    --toolbar-field-background-color: #24273a !important;
+    --toolbar-field-background-color-focus: #24273a !important;
+    --tab-text-color-selected: rgb(224, 200, 237) !important;
     --toolbar-field-focus-color: #cad3f5 !important;
     --toolbar-color: #cad3f5 !important;
     --newtab-text-primary-color: #cad3f5 !important;
@@ -21,21 +24,41 @@
     --arrowpanel-background: #24273a !important;
     --zen-dialog-background: #24273a !important;
     --sidebar-text-color: #cad3f5 !important;
-    --lwt-sidebar-text-color: #cad3f5 !important;
-    --lwt-sidebar-background-color: #181926 !important;
-    --toolbar-bgcolor: #1e2030 !important;
+    --sidebar-background-color: #181926 !important;
+    --toolbar-background-color: #1e2030 !important;
     --newtab-background-color: #24273a !important;
-    --zen-themed-toolbar-bg: #1e2030 !important;
     --zen-main-browser-background: #1e2030 !important;
-    --toolbox-bgcolor-inactive: #1e2030 !important;
+    --toolbox-background-color-inactive: #1e2030 !important;
     --zen-themed-toolbar-bg-transparent: #1e2030 !important;
     --zen-branding-bg: #24273a !important;
     --urlbarview-separator-color: #363a4f !important;
     --toolbarbutton-hover-background: #363a4f !important;
-    --toolbarbutton-active-background: #494d64 !important;
     --toolbarbutton-background-color-hover: #363a4f !important;
     --toolbarbutton-background-color-active: #494d64 !important;
-    --zen-toolbar-element-bg-hover: #363a4f !important;
+    --zen-toolbar-element-bg: #363a4f !important;
+    --zen-toolbar-element-bg-hover: #494d64 !important;
+    --zen-raised-button-background: #363a4f !important;
+    --zen-raised-button-background-hover: #494d64 !important;
+    --zen-compact-mode-toolbar-background: #1e2030 !important;
+    --zen-glance-button-background-base: #363a4f !important;
+    --zen-glance-button-hover-background: #494d64 !important;
+    --zen-library-tab-toggle-background: #363a4f !important;
+    --zen-library-tab-toggle-background-hover: #494d64 !important;
+    --zen-bookmark-panel-favicon-container-background: #181926 !important;
+    --zen-dialog-border-color: #494d64 !important;
+    --zen-statuspanel-border-color: #494d64 !important;
+    --zen-tabs-essential-glance-tab-background: #494d64 !important;
+    --panel-background-color: #24273a !important;
+    --panel-text-color: #cad3f5 !important;
+    --panel-border-color: #494d64 !important;
+    --panel-separator-color: #363a4f !important;
+    --chrome-content-separator-color: #363a4f !important;
+    --border-color-interactive: #5b6078 !important;
+    --input-border-color: #5b6078 !important;
+    --color-accent-primary: #f5bde6 !important;
+    --color-accent-primary-hover: rgb(248, 212, 239) !important;
+    --color-accent-primary-active: rgb(245, 189, 216) !important;
+    --button-text-color-primary: #181926 !important;
   }
 
   #tabs-newtab-button,
@@ -116,11 +139,6 @@
     color: #181926 !important;
   }
 
-  .content-shortcuts {
-    background-color: #24273a !important;
-    border-color: #f5bde6 !important;
-  }
-
   .urlbarView-url {
     color: #f5bde6 !important;
   }
@@ -155,7 +173,8 @@
     --identity-icon-color: #8aadf4 !important;
   }
 
-  .identity-color-turquoise {
+  .identity-color-turquoise,
+  .identity-color-cyan {
     --identity-tab-color: #8bd5ca !important;
     --identity-icon-color: #8bd5ca !important;
   }
@@ -185,9 +204,15 @@
     --identity-icon-color: #f5bde6 !important;
   }
 
-  .identity-color-purple {
+  .identity-color-purple,
+  .identity-color-violet {
     --identity-tab-color: #c6a0f6 !important;
     --identity-icon-color: #c6a0f6 !important;
+  }
+
+  .identity-color-gray {
+    --identity-tab-color: #8087a2 !important;
+    --identity-icon-color: #8087a2 !important;
   }
 
   #navigator-toolbox {
@@ -294,5 +319,121 @@
 
   .zen-library-row-actions moz-toggle {
     --toggle-dot-background-color: #cad3f5 !important;
+  }
+
+  /* Selected address bar suggestion: accent fill, Zen's default is a faint
+   * tint that leaves the dark text unreadable */
+  .urlbarView .urlbarView-row[selected] {
+    --zen-selected-color: #f5bde6 !important;
+    --zen-urlbar-selected-favicon-background: #24273a !important;
+    background-color: #f5bde6 !important;
+  }
+
+  .urlbarView .urlbarView-row[selected] .urlbarView-shortcutContent {
+    color: #cad3f5 !important;
+    fill: #cad3f5 !important;
+  }
+
+  /* Menus: Zen highlights the hovered item with the system accent */
+  menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled]),
+  menupopup > menugroup > menuitem[_moz-menuactive]:not([disabled]) {
+    --menuitem-icon-fill: #181926 !important;
+    background-color: #f5bde6 !important;
+    color: #181926 !important;
+  }
+
+  menupopup > :is(menu, menuitem)[_moz-menuactive][disabled] {
+    background-color: #363a4f !important;
+  }
+
+  richlistbox > richlistitem[selected="true"],
+  :is(menu, menuitem, toolbarbutton).bookmark-item[dragover-into="true"] {
+    background-color: #f5bde6 !important;
+    color: #181926 !important;
+  }
+
+  /* Active tab, including essentials and split groups */
+  zen-workspace,
+  .tabbrowser-tab[zen-essential="true"],
+  tab-group[split-view-group][zen-essential="true"] {
+    --tab-background-color-selected: #363a4f !important;
+  }
+
+  /* Dialog buttons */
+  dialog::part(dialog-button) {
+    --button-background-color: #363a4f !important;
+    --button-background-color-hover: #494d64 !important;
+    --button-background-color-active: #5b6078 !important;
+    --button-background-color-primary: #f5bde6 !important;
+    --button-background-color-primary-hover: rgb(248, 212, 239) !important;
+    --button-background-color-primary-active: rgb(245, 189, 216) !important;
+  }
+
+  /* Find bar checkboxes */
+  findbar checkbox .checkbox-check {
+    appearance: none !important;
+    background-color: #363a4f !important;
+    border: 1px solid #5b6078 !important;
+  }
+
+  findbar checkbox[checked] .checkbox-check {
+    background-color: #f5bde6 !important;
+    border-color: #f5bde6 !important;
+    fill: #181926 !important;
+  }
+
+  /* Little Zen: "Open in" button and first-run notice */
+  :root {
+    --zen-little-window-open-background: #24273a !important;
+    --zen-little-window-open-color: #cad3f5 !important;
+    --zen-little-window-open-muted-color: #a5adcb !important;
+    --zen-little-window-open-shortcut-background: #363a4f !important;
+    --zen-little-window-open-shortcut-color: #a5adcb !important;
+    --zen-little-window-open-space-color: #f5bde6 !important;
+  }
+
+  #zen-little-window-intro {
+    color: #181926 !important;
+  }
+
+  /* Settings window */
+  :root {
+    --zen-settings-background: #24273a !important;
+    --zen-settings-sidebar-background: #1e2030 !important;
+    --zen-settings-sidebar-translucent-background: #1e2030 !important;
+    --zen-settings-main-mica-background: #24273a !important;
+    --zen-settings-sticky-background: #1e2030 !important;
+    --zen-settings-card-background: #1e2030 !important;
+    --zen-settings-hover-background: #363a4f !important;
+    --zen-settings-button-background: #363a4f !important;
+    --zen-settings-button-background-hover: #494d64 !important;
+    --zen-settings-primary-background-hover: rgb(248, 212, 239) !important;
+    --zen-settings-separator-color: #363a4f !important;
+    --zen-settings-sidebar-border-color: #363a4f !important;
+    --zen-settings-text-color: #cad3f5 !important;
+    --zen-settings-muted-color: #a5adcb !important;
+    --zen-settings-subtitle-color: #b8c0e0 !important;
+    --zen-settings-success-color: #a6da95 !important;
+    --zen-settings-warning-color: #eed49f !important;
+    --zen-settings-heart-color: #ed8796 !important;
+    --zen-settings-win-card-background: #1e2030 !important;
+    --zen-settings-win-card-border: #363a4f !important;
+    --zen-settings-win-tile-background: #1e2030 !important;
+    --zen-settings-art-key-face: #363a4f !important;
+    --zen-settings-art-key-edge: #f5bde6 !important;
+    --zen-settings-art-key-color: #f5bde6 !important;
+  }
+
+  .zen-settings-button-primary {
+    background: #f5bde6 !important;
+    color: #181926 !important;
+  }
+
+  .zen-settings-button-primary:hover {
+    background: rgb(248, 212, 239) !important;
+  }
+
+  .zen-settings-layout-option[aria-checked="true"] > img {
+    outline-color: #f5bde6 !important;
   }
 }

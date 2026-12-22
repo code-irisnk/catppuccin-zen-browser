@@ -5,7 +5,6 @@
   /* Common variables affecting all pages */
   @-moz-document url-prefix("about:") {
     :root, :host {
-      --in-content-page-color: #c6d0f5 !important;
       --text-color: #c6d0f5 !important;
       --input-text-color: #c6d0f5 !important;
       --button-text-color: #c6d0f5 !important;
@@ -19,9 +18,8 @@
       --color-accent-primary-hover: rgb(235, 153, 154) !important;
       --color-accent-primary-active: rgb(231, 154, 131) !important;
       background-color: #303446 !important;
-      --in-content-page-background: #303446 !important;
       --promo-background-color: #414559 !important;
-      --input-text-background-color: #414559 !important;
+      --input-background-color: #414559 !important;
       --background-color-box: #414559 !important;
       --background-color-canvas: #232634 !important;
       --background-color-box-info: #232634 !important;
@@ -36,21 +34,16 @@
       --button-background-color: #414559 !important;
       --button-background-color-hover: #51576d !important;
       --button-background-color-active: #626880 !important;
+      --button-border-radius: 8px !important;
+      --input-border-radius: 8px !important;
       --in-content-button-background: #414559 !important;
-      --in-content-button-background-hover: #51576d !important;
-      --in-content-button-background-active: #626880 !important;
       --in-content-primary-button-background: #e78284 !important;
       --in-content-primary-button-background-hover: rgb(235, 153, 154) !important;
       --in-content-primary-button-background-active: rgb(231, 154, 131) !important;
       --in-content-primary-button-text-color: #232634 !important;
-      --in-content-primary-button-text-color-hover: #232634 !important;
-      --in-content-primary-button-text-color-active: #232634 !important;
 
-      /* Selected and hovered items (category lists, rows) */
-      --in-content-item-selected: #414559 !important;
-      --in-content-item-hover: #414559 !important;
-      --in-content-item-hover-text: #c6d0f5 !important;
-      --in-content-item-selected-text: #c6d0f5 !important;
+      /* Hovered rows */
+      --background-color-list-item-hover: #414559 !important;
 
       /* Panels and focused fields */
       --panel-background-color: #303446 !important;
@@ -76,8 +69,6 @@
       --table-border-color: #51576d !important;
       --input-border-color: #626880 !important;
       --zen-input-border-color: #626880 !important;
-      --input-text-border-color: #626880 !important;
-      --input-text-border-color-disabled: #51576d !important;
       --panel-border-color: #626880 !important;
       --popup-border-color: #626880 !important;
       --panel-separator-color: #51576d !important;
@@ -130,6 +121,23 @@
     }
   }
 
+  /* Toggles. Set on the element, because Zen redefines these on moz-toggle itself */
+  @-moz-document url-prefix("about:") {
+    moz-toggle {
+      --toggle-background-color: #414559 !important;
+      --toggle-background-color-hover: #51576d !important;
+      --toggle-background-color-active: #626880 !important;
+      --toggle-border-color: #737994 !important;
+      --toggle-dot-background-color: #a5adce !important;
+      --toggle-dot-background-color-hover: #c6d0f5 !important;
+      --toggle-dot-background-color-active: #c6d0f5 !important;
+      --toggle-background-color-pressed: #e78284 !important;
+      --toggle-background-color-pressed-hover: rgb(235, 153, 154) !important;
+      --toggle-background-color-pressed-active: rgb(231, 154, 131) !important;
+      --toggle-dot-background-color-on-pressed: #232634 !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -138,6 +146,8 @@
       box-sizing: border-box !important;
       width: var(--checkbox-size, 16px) !important;
       height: var(--checkbox-size, 16px) !important;
+      /* A checkbox nested under a toggle inherits the toggle's width */
+      min-width: 0 !important;
       background-color: #414559 !important;
       border: 1px solid #626880 !important;
       border-radius: 4px !important;
@@ -218,15 +228,13 @@
   @-moz-document url-prefix("about:preferences") {
     :root, :host {
       --zen-colors-tertiary: #292c3c !important;
-      --in-content-text-color: #c6d0f5 !important;
       --link-color: #e78284 !important;
       --link-color-hover: rgb(235, 153, 154) !important;
       --zen-colors-primary: #414559 !important;
-      --in-content-box-background: #414559 !important;
       --zen-primary-color: #e78284 !important;
 
       --promo-background-color: #414559 !important;
-      --input-text-background-color: #414559 !important;
+      --input-background-color: #414559 !important;
       --background-color-box: #414559 !important;
       --background-color-canvas: #303446 !important;
       --background-color-box-info: #292c3c !important;
@@ -234,13 +242,10 @@
       --table-row-background-color-alternate: #303446 !important;
     }
 
-    /* Text fields, including "Find in Settings", match the Base page background */
-    #input {
+    /* Text fields, including "Find in Settings", match the Base page background.
+     * Checkboxes, radios and toggles share the id, and must keep their own colors */
+    :is(input, textarea)#input:not([type="checkbox"], [type="radio"]) {
       background-color: #303446 !important;
-    }
-
-    .container {
-      background-color: #414559 !important;
     }
 
     /* Cards are Mantle; rows inside them match the card and light up on hover */
@@ -258,7 +263,8 @@
       border-radius: 8px !important;
     }
 
-    button,
+    /* No rule for plain "button": it also matches the unrounded wrapper inside moz-button and the track of
+     * moz-toggle. Buttons get their color from --button-background-color */
     groupbox menulist {
       background: #414559 !important;
       color: #c6d0f5 !important;
@@ -273,7 +279,8 @@
       --identity-icon-color: #8caaee !important;
     }
 
-    .identity-color-turquoise {
+    .identity-color-turquoise,
+    .identity-color-cyan {
       --identity-tab-color: #81c8be !important;
       --identity-icon-color: #81c8be !important;
     }
@@ -303,9 +310,15 @@
       --identity-icon-color: #f4b8e4 !important;
     }
 
-    .identity-color-purple {
+    .identity-color-purple,
+    .identity-color-violet {
       --identity-tab-color: #ca9ee6 !important;
       --identity-icon-color: #ca9ee6 !important;
+    }
+
+    .identity-color-gray {
+      --identity-tab-color: #838ba7 !important;
+      --identity-icon-color: #838ba7 !important;
     }
   }
 
@@ -371,7 +384,6 @@
     }
 
     :root {
-      --zen-dark-color-mix-base: #292c3c !important;
       --background-color-box: #303446 !important;
     }
   }
@@ -381,12 +393,11 @@
     :root {
       --zen-primary-color: #303446 !important;
       --social-color: #ca9ee6 !important;
-      --coockie-color: #99d1db !important;
+      --cookie-color: #99d1db !important;
       --fingerprinter-color: #e5c890 !important;
       --cryptominer-color: #babbf1 !important;
       --tracker-color: #a6d189 !important;
       --in-content-primary-button-background-hover: rgb(92, 99, 124) !important;
-      --in-content-primary-button-text-color-hover: #c6d0f5 !important;
       --in-content-primary-button-background: #51576d !important;
       --in-content-primary-button-text-color: #c6d0f5 !important;
     }
