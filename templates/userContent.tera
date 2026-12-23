@@ -61,6 +61,7 @@ whiskers:
 
       /* Firefox View */
       --fxview-background-color: #{{ base.hex }} !important;
+      --fxview-primary-action-background: #{{ palette[accent].hex }} !important;
       --fxview-background-color-secondary: #{{ mantle.hex }} !important;
       --fxview-element-background-hover: #{{ surface0.hex }} !important;
       --fxview-element-background-active: #{{ surface1.hex }} !important;
@@ -83,6 +84,29 @@ whiskers:
       --popup-border-color: #{{ surface2.hex }} !important;
       --panel-separator-color: #{{ surface1.hex }} !important;
       --sidebar-border-color: #{{ surface1.hex }} !important;
+      --card-separator-color: #{{ surface1.hex }} !important;
+
+      /* Table headings */
+      --table-header-background-color: #{{ surface0.hex }} !important;
+      --table-header-text-color: #{{ text.hex }} !important;
+
+      /* Notices, warnings and destructive buttons */
+      --background-color-information: {{ blue | mix(color=base, amount=0.2) | css_rgb }} !important;
+      --background-color-success: {{ green | mix(color=base, amount=0.2) | css_rgb }} !important;
+      --background-color-warning: {{ yellow | mix(color=base, amount=0.2) | css_rgb }} !important;
+      --background-color-critical: {{ red | mix(color=base, amount=0.2) | css_rgb }} !important;
+      --icon-color-information: #{{ blue.hex }} !important;
+      --icon-color-success: #{{ green.hex }} !important;
+      --icon-color-warning: #{{ yellow.hex }} !important;
+      --icon-color-critical: #{{ red.hex }} !important;
+      --text-color-error: #{{ red.hex }} !important;
+      --border-color-error: #{{ red.hex }} !important;
+      --button-background-color-destructive: #{{ red.hex }} !important;
+      --button-background-color-destructive-hover: {{ red | add(lightness=5) | css_rgb }} !important;
+      --button-background-color-destructive-active: #{{ maroon.hex }} !important;
+      --button-text-color-destructive: #{{ crust.hex }} !important;
+      --button-text-color-destructive-hover: #{{ crust.hex }} !important;
+      --button-text-color-destructive-active: #{{ crust.hex }} !important;
     }
 
   }
@@ -218,6 +242,13 @@ whiskers:
     }
   }
 
+  @-moz-document url-prefix("about:") {
+    ::placeholder {
+      color: #{{ subtext0.hex }} !important;
+      opacity: 1 !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -250,6 +281,35 @@ whiskers:
 
     input[type="checkbox"]:disabled {
       opacity: 0.5 !important;
+    }
+
+    input[type="radio"] {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 0 !important;
+      background: #{{ surface0.hex }} !important;
+      border: 1px solid #{{ surface2.hex }} !important;
+      border-radius: 50% !important;
+    }
+
+    input[type="radio"]:hover {
+      border-color: #{{ overlay0.hex }} !important;
+    }
+
+    input[type="radio"]:checked {
+      background: radial-gradient(circle, #{{ crust.hex }} 0 3px, #{{ palette[accent].hex }} 3.5px) !important;
+      border-color: #{{ palette[accent].hex }} !important;
+    }
+
+    input[type="radio"]:disabled {
+      opacity: 0.5 !important;
+    }
+
+    /* Import, export and update buttons on the Zen Mods page */
+    :is(#zenThemeMarketplaceImport, #zenThemeMarketplaceExport, #zenThemeMarketplaceCheckForUpdates) {
+      color: #{{ text.hex }} !important;
     }
   }
 
@@ -433,7 +493,9 @@ whiskers:
   }
 
   /* Static document pages ship their own white/black styles */
-  @-moz-document url("about:rights"), url("about:license"), url("about:credits") {
+  @-moz-document url("about:rights"), url("about:license"), url("about:credits"), url("about:compat"),
+    url("about:checkerboard"),
+    url("about:fingerprintingprotection") {
     html,
     body {
       background-color: #{{ base.hex }} !important;
@@ -455,8 +517,12 @@ whiskers:
   /* Variables and styles specific to about:support */
   @-moz-document url("about:support") {
     :root {
-      --table-header-background-color: #{{ surface0.hex }} !important;
-      --table-header-text-color: #{{ text.hex }} !important;
+      --codec-bg-supported-even: #{{ green.hex }} !important;
+      --codec-bg-supported-odd: #{{ green.hex }} !important;
+      --codec-bg-unsupported-even: #{{ red.hex }} !important;
+      --codec-bg-unsupported-odd: #{{ red.hex }} !important;
+      --codec-text-supported: #{{ base.hex }} !important;
+      --codec-text-unsupported: #{{ base.hex }} !important;
     }
 
     th {
@@ -495,6 +561,58 @@ whiskers:
 
     .card {
       background-color: #{{ surface0.hex }} !important;
+    }
+  }
+
+  @-moz-document url("about:compat") {
+    .tab.active {
+      color: #{{ palette[accent].hex }} !important;
+    }
+  }
+
+  @-moz-document url("about:checkerboard"), url("about:fingerprintingprotection") {
+    button,
+    input,
+    select,
+    textarea {
+      appearance: none !important;
+      background-color: #{{ surface0.hex }} !important;
+      border-color: #{{ surface2.hex }} !important;
+      color: #{{ text.hex }} !important;
+    }
+
+    th,
+    td,
+    hr {
+      border-color: #{{ surface1.hex }} !important;
+    }
+  }
+
+  /* Certificate viewer: export buttons */
+  @-moz-document url-prefix("about:certificate") {
+    .export {
+      appearance: none !important;
+      background-color: #{{ surface0.hex }} !important;
+      border-color: #{{ surface2.hex }} !important;
+    }
+
+    .export a {
+      color: #{{ text.hex }} !important;
+    }
+  }
+
+  /* Tab picker shown in an empty split view */
+  @-moz-document url-prefix("about:opentabs") {
+    :root,
+    .sticky-header {
+      background: #{{ base.hex }} !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:profiling") {
+    .perf-settings-range-input {
+      background-color: transparent !important;
+      color: #{{ text.hex }} !important;
     }
   }
 }

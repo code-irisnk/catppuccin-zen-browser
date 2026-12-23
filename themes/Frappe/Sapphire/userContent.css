@@ -51,6 +51,7 @@
 
       /* Firefox View */
       --fxview-background-color: #303446 !important;
+      --fxview-primary-action-background: #85c1dc !important;
       --fxview-background-color-secondary: #292c3c !important;
       --fxview-element-background-hover: #414559 !important;
       --fxview-element-background-active: #51576d !important;
@@ -73,6 +74,29 @@
       --popup-border-color: #626880 !important;
       --panel-separator-color: #51576d !important;
       --sidebar-border-color: #51576d !important;
+      --card-separator-color: #51576d !important;
+
+      /* Table headings */
+      --table-header-background-color: #414559 !important;
+      --table-header-text-color: #c6d0f5 !important;
+
+      /* Notices, warnings and destructive buttons */
+      --background-color-information: rgb(66, 76, 104) !important;
+      --background-color-success: rgb(71, 84, 83) !important;
+      --background-color-warning: rgb(84, 82, 85) !important;
+      --background-color-critical: rgb(84, 68, 82) !important;
+      --icon-color-information: #8caaee !important;
+      --icon-color-success: #a6d189 !important;
+      --icon-color-warning: #e5c890 !important;
+      --icon-color-critical: #e78284 !important;
+      --text-color-error: #e78284 !important;
+      --border-color-error: #e78284 !important;
+      --button-background-color-destructive: #e78284 !important;
+      --button-background-color-destructive-hover: rgb(235, 153, 154) !important;
+      --button-background-color-destructive-active: #ea999c !important;
+      --button-text-color-destructive: #232634 !important;
+      --button-text-color-destructive-hover: #232634 !important;
+      --button-text-color-destructive-active: #232634 !important;
     }
 
   }
@@ -208,6 +232,13 @@
     }
   }
 
+  @-moz-document url-prefix("about:") {
+    ::placeholder {
+      color: #a5adce !important;
+      opacity: 1 !important;
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {
@@ -240,6 +271,35 @@
 
     input[type="checkbox"]:disabled {
       opacity: 0.5 !important;
+    }
+
+    input[type="radio"] {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 0 !important;
+      background: #414559 !important;
+      border: 1px solid #626880 !important;
+      border-radius: 50% !important;
+    }
+
+    input[type="radio"]:hover {
+      border-color: #737994 !important;
+    }
+
+    input[type="radio"]:checked {
+      background: radial-gradient(circle, #232634 0 3px, #85c1dc 3.5px) !important;
+      border-color: #85c1dc !important;
+    }
+
+    input[type="radio"]:disabled {
+      opacity: 0.5 !important;
+    }
+
+    /* Import, export and update buttons on the Zen Mods page */
+    :is(#zenThemeMarketplaceImport, #zenThemeMarketplaceExport, #zenThemeMarketplaceCheckForUpdates) {
+      color: #c6d0f5 !important;
     }
   }
 
@@ -423,7 +483,9 @@
   }
 
   /* Static document pages ship their own white/black styles */
-  @-moz-document url("about:rights"), url("about:license"), url("about:credits") {
+  @-moz-document url("about:rights"), url("about:license"), url("about:credits"), url("about:compat"),
+    url("about:checkerboard"),
+    url("about:fingerprintingprotection") {
     html,
     body {
       background-color: #303446 !important;
@@ -445,8 +507,12 @@
   /* Variables and styles specific to about:support */
   @-moz-document url("about:support") {
     :root {
-      --table-header-background-color: #414559 !important;
-      --table-header-text-color: #c6d0f5 !important;
+      --codec-bg-supported-even: #a6d189 !important;
+      --codec-bg-supported-odd: #a6d189 !important;
+      --codec-bg-unsupported-even: #e78284 !important;
+      --codec-bg-unsupported-odd: #e78284 !important;
+      --codec-text-supported: #303446 !important;
+      --codec-text-unsupported: #303446 !important;
     }
 
     th {
@@ -485,6 +551,58 @@
 
     .card {
       background-color: #414559 !important;
+    }
+  }
+
+  @-moz-document url("about:compat") {
+    .tab.active {
+      color: #85c1dc !important;
+    }
+  }
+
+  @-moz-document url("about:checkerboard"), url("about:fingerprintingprotection") {
+    button,
+    input,
+    select,
+    textarea {
+      appearance: none !important;
+      background-color: #414559 !important;
+      border-color: #626880 !important;
+      color: #c6d0f5 !important;
+    }
+
+    th,
+    td,
+    hr {
+      border-color: #51576d !important;
+    }
+  }
+
+  /* Certificate viewer: export buttons */
+  @-moz-document url-prefix("about:certificate") {
+    .export {
+      appearance: none !important;
+      background-color: #414559 !important;
+      border-color: #626880 !important;
+    }
+
+    .export a {
+      color: #c6d0f5 !important;
+    }
+  }
+
+  /* Tab picker shown in an empty split view */
+  @-moz-document url-prefix("about:opentabs") {
+    :root,
+    .sticky-header {
+      background: #303446 !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:profiling") {
+    .perf-settings-range-input {
+      background-color: transparent !important;
+      color: #c6d0f5 !important;
     }
   }
 }

@@ -19,6 +19,9 @@
     --tab-text-color-selected: rgb(224, 177, 206) !important;
     --toolbar-field-focus-color: #cdd6f4 !important;
     --toolbar-color: #cdd6f4 !important;
+    --toolbox-textcolor: #cdd6f4 !important;
+    --toolbar-text-color: #cdd6f4 !important;
+    --zen-spaces-theme-picker-button-color: #cdd6f4 !important;
     --newtab-text-primary-color: #cdd6f4 !important;
     --arrowpanel-color: #cdd6f4 !important;
     --arrowpanel-background: #1e1e2e !important;
@@ -59,6 +62,349 @@
     --color-accent-primary-hover: rgb(245, 163, 186) !important;
     --color-accent-primary-active: rgb(243, 139, 143) !important;
     --button-text-color-primary: #11111b !important;
+  }
+
+  /* Shared colors. On the root only, so components that redefine them for a state still can */
+  :root {
+    accent-color: #f38ba8 !important;
+    --text-color: #cdd6f4 !important;
+    --text-color-deemphasized: #a6adc8 !important;
+    --text-color-disabled: #7f849c !important;
+    --text-color-accent-primary-selected: #11111b !important;
+    --icon-color: #cdd6f4 !important;
+    --background-color-canvas: #1e1e2e !important;
+    --background-color-box: #1e1e2e !important;
+    --background-color-box-info: #181825 !important;
+    --background-color-list-item-hover: #313244 !important;
+    --input-background-color: #313244 !important;
+    --input-text-color: #cdd6f4 !important;
+    --link-color: #f38ba8 !important;
+    --link-color-hover: rgb(245, 163, 186) !important;
+    --link-color-active: rgb(243, 139, 143) !important;
+    --toolbarseparator-color: #45475a !important;
+    --promo-background-color: #313244 !important;
+    --promo-background-color-vibrant: #313244 !important;
+    --promo-border-color-vibrant: #f38ba8 !important;
+    --promo-heading-text-color-vibrant: #cdd6f4 !important;
+    --promo-message-text-color-vibrant: #cdd6f4 !important;
+    --toolbarbutton-badge-background-color: #f38ba8 !important;
+
+    --border-color: #45475a !important;
+    --border-color-deemphasized: #45475a !important;
+    --border-color-interactive-hover: #6c7086 !important;
+    --border-color-interactive-active: #7f849c !important;
+    --border-color-interactive-disabled: #45475a !important;
+    --border-color-selected: #f38ba8 !important;
+
+    --button-background-color: #313244 !important;
+    --button-background-color-hover: #45475a !important;
+    --button-background-color-active: #585b70 !important;
+    --button-text-color: #cdd6f4 !important;
+    --button-background-color-primary: #f38ba8 !important;
+    --button-background-color-primary-hover: rgb(245, 163, 186) !important;
+    --button-background-color-primary-active: rgb(243, 139, 143) !important;
+
+    /* Notices, warnings and destructive buttons */
+    --background-color-information: rgb(51, 60, 87) !important;
+    --background-color-success: rgb(57, 69, 69) !important;
+    --background-color-warning: rgb(74, 69, 72) !important;
+    --background-color-critical: rgb(73, 52, 71) !important;
+    --icon-color-information: #89b4fa !important;
+    --icon-color-success: #a6e3a1 !important;
+    --icon-color-warning: #f9e2af !important;
+    --icon-color-critical: #f38ba8 !important;
+    --text-color-error: #f38ba8 !important;
+    --border-color-error: #f38ba8 !important;
+    --button-background-color-destructive: #f38ba8 !important;
+    --button-background-color-destructive-hover: rgb(245, 163, 186) !important;
+    --button-background-color-destructive-active: #eba0ac !important;
+    --button-text-color-destructive: #11111b !important;
+    --button-text-color-destructive-hover: #11111b !important;
+    --button-text-color-destructive-active: #11111b !important;
+
+    /* Zen */
+    --zen-browser-content-background: #1e1e2e !important;
+    --zen-little-window-container-background: #313244 !important;
+    --zen-browser-toolbar-text-color: #cdd6f4 !important;
+    --zen-browser-toolbar-developer-text-color: #cdd6f4 !important;
+    --zen-browser-toolbar-developer-background: #181825 !important;
+    --zen-browser-toolbar-capture-plain-background: #181825 !important;
+    --zen-sidebar-notification-bg: #313244 !important;
+    --zen-media-progress-bar-background: #45475a !important;
+    --zen-toast-shortcut-background: #45475a !important;
+    --zen-workspace-scroll-to-tab-color: #cdd6f4 !important;
+    --zen-site-data-header-button-border-color: #45475a !important;
+  }
+
+  /* Separate windows: Library, Page Info, About, Clear history, certificates, app chooser.
+   * The main window's root is <html>, theirs is <window>
+   */
+  window:root {
+    background-color: #1e1e2e !important;
+    color: #cdd6f4 !important;
+  }
+
+  window:root :is(tree, richlistbox) {
+    background-color: #181825 !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  window:root :is(treecol, .tree-columnpicker-button, splitter) {
+    background-color: #313244 !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  #placesToolbar > toolbarbutton {
+    color: #cdd6f4 !important;
+  }
+
+  window:root menulist {
+    appearance: none !important;
+    border-color: #585b70 !important;
+  }
+
+  /* Linux paints its own grey button over the background unless appearance is off */
+  window:root button:not(.ghost, .tree-columnpicker-button),
+  button[part~="dialog-button"]:not(.ghost) {
+    appearance: none !important;
+    border-radius: 8px !important;
+    background-color: #313244 !important;
+    border-color: #585b70 !important;
+    color: #cdd6f4 !important;
+  }
+
+  window:root button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
+  button[part~="dialog-button"]:not(.ghost, [disabled]):hover {
+    background-color: #45475a !important;
+  }
+
+  window:root button[disabled] {
+    background-color: #181825 !important;
+    border-color: #313244 !important;
+    color: #7f849c !important;
+  }
+
+  button[part~="dialog-button"][default]:not(.ghost, [disabled]) {
+    background-color: #f38ba8 !important;
+    border-color: transparent !important;
+    color: #11111b !important;
+  }
+
+  button[part~="dialog-button"][default]:not(.ghost, [disabled]):hover {
+    background-color: rgb(245, 163, 186) !important;
+  }
+
+  /* Selected rows in history, bookmarks and certificate lists */
+  treechildren::-moz-tree-row(selected) {
+    background-color: #f38ba8 !important;
+  }
+
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-twisty(selected) {
+    color: #11111b !important;
+    fill: #11111b !important;
+  }
+
+  /* Library: striped rows, toolbar and details pane */
+  window:root treechildren::-moz-tree-row(even) {
+    background-color: #181825 !important;
+  }
+
+  window:root treechildren::-moz-tree-row(odd) {
+    background-color: #1e1e2e !important;
+  }
+
+  window:root treechildren::-moz-tree-row(selected) {
+    background-color: #f38ba8 !important;
+  }
+
+  #placesToolbox,
+  #placesToolbar,
+  #placesView,
+  #detailsPane {
+    background-color: #1e1e2e !important;
+  }
+
+  window:root .radio-check {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: #313244 !important;
+    border: 1px solid #585b70 !important;
+    border-radius: 50% !important;
+  }
+
+  window:root radio[selected] .radio-check {
+    background: radial-gradient(circle, #11111b 0 3px, #f38ba8 3.5px) !important;
+    border-color: #f38ba8 !important;
+  }
+
+  /* Page Info */
+  #topBar {
+    background-color: #181825 !important;
+  }
+
+  #viewGroup > radio[selected] {
+    background-color: #f38ba8 !important;
+    color: #11111b !important;
+  }
+
+  /* About Zen */
+  #aboutDialogContainer {
+    background-color: #1e1e2e !important;
+    color: #cdd6f4 !important;
+  }
+
+  #aboutDialogContainer .text-link {
+    color: #f38ba8 !important;
+  }
+
+  #aboutDialogContainer #bottomBox {
+    background-color: #181825 !important;
+  }
+
+  /* "example.org is now full screen" */
+  .pointerlockfswarning {
+    background-color: #1e1e2e !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  #sharing-warning-proceed-to-tab {
+    background-color: #f38ba8 !important;
+    color: #11111b !important;
+  }
+
+  html#main-window,
+  html#main-window > body {
+    color: #cdd6f4 !important;
+  }
+
+  tooltip {
+    background-color: #1e1e2e !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  /* Link address shown at the bottom of the window */
+  #statuspanel-label {
+    background-color: #1e1e2e !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  /* Desktop notifications drawn by the browser */
+  #alertBox {
+    background-color: #1e1e2e !important;
+    border-color: #45475a !important;
+    color: #cdd6f4 !important;
+  }
+
+  /* Extensions set their own badge color inline, so leave those alone */
+  .toolbarbutton-badge:not([style*="background"]) {
+    color: #11111b !important;
+  }
+
+  /* Set on the element, because these pick their own colors by type */
+  moz-badge {
+    --badge-background-color-filled: rgb(57, 69, 69) !important;
+    --badge-text-color-filled: #cdd6f4 !important;
+    --badge-border-color-filled: #a6e3a1 !important;
+  }
+
+  moz-promo {
+    --promo-background-color: #313244 !important;
+    --promo-border-color: #f38ba8 !important;
+    --promo-heading-text-color: #cdd6f4 !important;
+    --promo-message-text-color: #cdd6f4 !important;
+  }
+
+  menubar > menu {
+    color: #cdd6f4 !important;
+  }
+
+  #addon-progress-notification-progressmeter {
+    appearance: none !important;
+    background-color: #313244 !important;
+    border-color: #585b70 !important;
+  }
+
+  #addon-progress-notification-progressmeter::-moz-progress-bar {
+    background-color: #f38ba8 !important;
+  }
+
+  .sidebar-splitter {
+    background-color: #181825 !important;
+  }
+
+  window:root :is(menu, listheader) {
+    color: #cdd6f4 !important;
+  }
+
+  window:root listheader {
+    background-color: #313244 !important;
+  }
+
+  /* Panel controls that use the system's button colors */
+  #webRTC-selectSpeaker-richlistbox,
+  #identity-popup-remove-cert-exception,
+  #fullscreen-exit-button {
+    background-color: #313244 !important;
+    border-color: #585b70 !important;
+    color: #cdd6f4 !important;
+  }
+
+  #full-page-translations-panel-translate-hint-action,
+  .PanelUI-profiler-button,
+  .identity-credential-list-item {
+    border-color: #585b70 !important;
+  }
+
+  .subviewradio > .radio-check {
+    background-color: #313244 !important;
+    border-color: #585b70 !important;
+  }
+
+  .subviewradio[selected] > .radio-check {
+    border-color: #f38ba8 !important;
+  }
+
+  .trustpanel-graphic-inner {
+    background: #313244 !important;
+    border-color: #45475a !important;
+  }
+
+  .tab-note-preview-container {
+    background-color: #1e1e2e !important;
+  }
+
+  #zen-site-search-hint > kbd {
+    background-color: #45475a !important;
+    color: #bac2de !important;
+  }
+
+  ::placeholder {
+    color: #a6adc8 !important;
+    opacity: 1 !important;
+  }
+
+  /* Toggles in panels. Set on the element, because Zen redefines these on moz-toggle itself */
+  moz-toggle {
+    --toggle-background-color: #313244 !important;
+    --toggle-background-color-hover: #45475a !important;
+    --toggle-background-color-active: #585b70 !important;
+    --toggle-border-color: #6c7086 !important;
+    --toggle-dot-background-color: #a6adc8 !important;
+    --toggle-dot-background-color-hover: #cdd6f4 !important;
+    --toggle-dot-background-color-active: #cdd6f4 !important;
+    --toggle-background-color-pressed: #f38ba8 !important;
+    --toggle-background-color-pressed-hover: rgb(245, 163, 186) !important;
+    --toggle-background-color-pressed-active: rgb(243, 139, 143) !important;
+    --toggle-dot-background-color-on-pressed: #11111b !important;
   }
 
   #tabs-newtab-button,
@@ -225,6 +571,15 @@
 
   #commonDialog {
     background-color: #1e1e2e !important;
+  }
+
+  /* Text fields in prompts: passkey PIN, site sign-in, primary password.
+   * Dialogs paint these with --background-color-box, not --input-background-color
+   */
+  #commonDialog :is(#loginTextbox, #password1Textbox) {
+    --border-color: #585b70 !important;
+    background-color: #313244 !important;
+    color: #cdd6f4 !important;
   }
 
   #zen-toast-container .zen-toast label,
@@ -446,15 +801,15 @@
     color: #11111b !important;
   }
 
-  /* Find bar checkboxes */
-  findbar checkbox .checkbox-check {
+  /* Checkboxes in the find bar and in separate windows */
+  :is(findbar, window:root) checkbox .checkbox-check {
     appearance: none !important;
     background-color: #313244 !important;
     border: 1px solid #585b70 !important;
     border-radius: 4px !important;
   }
 
-  findbar checkbox[checked] .checkbox-check {
+  :is(findbar, window:root) checkbox[checked] .checkbox-check {
     -moz-context-properties: fill !important;
     fill: #11111b !important;
     background: #f38ba8 url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;

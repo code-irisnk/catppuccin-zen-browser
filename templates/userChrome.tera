@@ -34,6 +34,9 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
     --tab-text-color-selected: {{ palette[accent] | mix(color=text, amount=0.5) | css_rgb}} !important;
     --toolbar-field-focus-color: #{{ text.hex }} !important;
     --toolbar-color: #{{ text.hex }} !important;
+    --toolbox-textcolor: #{{ text.hex }} !important;
+    --toolbar-text-color: #{{ text.hex }} !important;
+    --zen-spaces-theme-picker-button-color: #{{ text.hex }} !important;
     --newtab-text-primary-color: #{{ text.hex }} !important;
     --arrowpanel-color: #{{ text.hex }} !important;
     --arrowpanel-background: #{{ base.hex }} !important;
@@ -74,6 +77,369 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
     --color-accent-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
     --color-accent-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
     --button-text-color-primary: #{{ crust.hex }} !important;
+  }
+
+  /* Shared colors. On the root only, so components that redefine them for a state still can */
+  :root {
+    accent-color: #{{ palette[accent].hex }} !important;
+    --text-color: #{{ text.hex }} !important;
+    --text-color-deemphasized: #{{ subtext0.hex }} !important;
+    --text-color-disabled: #{{ overlay1.hex }} !important;
+    --text-color-accent-primary-selected: #{{ crust.hex }} !important;
+    --icon-color: #{{ text.hex }} !important;
+    --background-color-canvas: #{{ base.hex }} !important;
+    --background-color-box: #{{ base.hex }} !important;
+    --background-color-box-info: #{{ mantle.hex }} !important;
+    --background-color-list-item-hover: #{{ surface0.hex }} !important;
+    --input-background-color: #{{ surface0.hex }} !important;
+    --input-text-color: #{{ text.hex }} !important;
+    --link-color: #{{ palette[accent].hex }} !important;
+    --link-color-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --link-color-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+    --toolbarseparator-color: #{{ surface1.hex }} !important;
+    --promo-background-color: #{{ surface0.hex }} !important;
+    --promo-background-color-vibrant: #{{ surface0.hex }} !important;
+    --promo-border-color-vibrant: #{{ palette[accent].hex }} !important;
+    --promo-heading-text-color-vibrant: #{{ text.hex }} !important;
+    --promo-message-text-color-vibrant: #{{ text.hex }} !important;
+    --toolbarbutton-badge-background-color: #{{ red.hex }} !important;
+
+    --border-color: #{{ surface1.hex }} !important;
+    --border-color-deemphasized: #{{ surface1.hex }} !important;
+    --border-color-interactive-hover: #{{ overlay0.hex }} !important;
+    --border-color-interactive-active: #{{ overlay1.hex }} !important;
+    --border-color-interactive-disabled: #{{ surface1.hex }} !important;
+    --border-color-selected: #{{ palette[accent].hex }} !important;
+
+    --button-background-color: #{{ surface0.hex }} !important;
+    --button-background-color-hover: #{{ surface1.hex }} !important;
+    --button-background-color-active: #{{ surface2.hex }} !important;
+    --button-text-color: #{{ text.hex }} !important;
+    --button-background-color-primary: #{{ palette[accent].hex }} !important;
+    --button-background-color-primary-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --button-background-color-primary-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+
+    /* Notices, warnings and destructive buttons */
+    --background-color-information: {{ blue | mix(color=base, amount=0.2) | css_rgb }} !important;
+    --background-color-success: {{ green | mix(color=base, amount=0.2) | css_rgb }} !important;
+    --background-color-warning: {{ yellow | mix(color=base, amount=0.2) | css_rgb }} !important;
+    --background-color-critical: {{ red | mix(color=base, amount=0.2) | css_rgb }} !important;
+    --icon-color-information: #{{ blue.hex }} !important;
+    --icon-color-success: #{{ green.hex }} !important;
+    --icon-color-warning: #{{ yellow.hex }} !important;
+    --icon-color-critical: #{{ red.hex }} !important;
+    --text-color-error: #{{ red.hex }} !important;
+    --border-color-error: #{{ red.hex }} !important;
+    --button-background-color-destructive: #{{ red.hex }} !important;
+    --button-background-color-destructive-hover: {{ red | add(lightness=5) | css_rgb }} !important;
+    --button-background-color-destructive-active: #{{ maroon.hex }} !important;
+    --button-text-color-destructive: #{{ crust.hex }} !important;
+    --button-text-color-destructive-hover: #{{ crust.hex }} !important;
+    --button-text-color-destructive-active: #{{ crust.hex }} !important;
+
+    /* Zen */
+    --zen-browser-content-background: #{{ base.hex }} !important;
+    --zen-little-window-container-background: #{{ surface0.hex }} !important;
+    --zen-browser-toolbar-text-color: #{{ text.hex }} !important;
+    --zen-browser-toolbar-developer-text-color: #{{ text.hex }} !important;
+    --zen-browser-toolbar-developer-background: #{{ mantle.hex }} !important;
+    --zen-browser-toolbar-capture-plain-background: #{{ mantle.hex }} !important;
+    --zen-sidebar-notification-bg: #{{ surface0.hex }} !important;
+    --zen-media-progress-bar-background: #{{ surface1.hex }} !important;
+    --zen-toast-shortcut-background: #{{ surface1.hex }} !important;
+    --zen-workspace-scroll-to-tab-color: #{{ text.hex }} !important;
+    --zen-site-data-header-button-border-color: #{{ surface1.hex }} !important;
+  }
+
+  /* Separate windows: Library, Page Info, About, Clear history, certificates, app chooser.
+   * The main window's root is <html>, theirs is <window>
+   */
+  window:root {
+    background-color: #{{ base.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  window:root :is(tree, richlistbox) {
+    background-color: #{{ mantle.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  window:root :is(treecol, .tree-columnpicker-button, splitter) {
+    background-color: #{{ surface0.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  #placesToolbar > toolbarbutton {
+    color: #{{ text.hex }} !important;
+  }
+
+  window:root menulist {
+    appearance: none !important;
+    border-color: #{{ surface2.hex }} !important;
+  }
+
+  /* Linux paints its own grey button over the background unless appearance is off */
+  window:root button:not(.ghost, .tree-columnpicker-button),
+  button[part~="dialog-button"]:not(.ghost) {
+    appearance: none !important;
+    border-radius: 8px !important;
+    background-color: #{{ surface0.hex }} !important;
+    border-color: #{{ surface2.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  window:root button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
+  button[part~="dialog-button"]:not(.ghost, [disabled]):hover {
+    background-color: #{{ surface1.hex }} !important;
+  }
+
+  window:root button[disabled] {
+    background-color: #{{ mantle.hex }} !important;
+    border-color: #{{ surface0.hex }} !important;
+    color: #{{ overlay1.hex }} !important;
+  }
+
+  button[part~="dialog-button"][default]:not(.ghost, [disabled]) {
+    background-color: #{{ palette[accent].hex }} !important;
+    border-color: transparent !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  button[part~="dialog-button"][default]:not(.ghost, [disabled]):hover {
+    background-color: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+  }
+
+  /* Selected rows in history, bookmarks and certificate lists */
+  treechildren::-moz-tree-row(selected) {
+    background-color: #{{ palette[accent].hex }} !important;
+  }
+
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-twisty(selected) {
+    color: #{{ crust.hex }} !important;
+    fill: #{{ crust.hex }} !important;
+  }
+
+  /* Library: striped rows, toolbar and details pane */
+  window:root treechildren::-moz-tree-row(even) {
+    background-color: #{{ mantle.hex }} !important;
+  }
+
+  window:root treechildren::-moz-tree-row(odd) {
+    background-color: #{{ base.hex }} !important;
+  }
+
+  window:root treechildren::-moz-tree-row(selected) {
+    background-color: #{{ palette[accent].hex }} !important;
+  }
+
+  #placesToolbox,
+  #placesToolbar,
+  #placesView,
+  #detailsPane {
+    background-color: #{{ base.hex }} !important;
+  }
+
+  window:root .radio-check {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: #{{ surface0.hex }} !important;
+    border: 1px solid #{{ surface2.hex }} !important;
+    border-radius: 50% !important;
+  }
+
+  window:root radio[selected] .radio-check {
+    background: radial-gradient(circle, #{{ crust.hex }} 0 3px, #{{ palette[accent].hex }} 3.5px) !important;
+    border-color: #{{ palette[accent].hex }} !important;
+  }
+
+  /* Page Info */
+  #topBar {
+    background-color: #{{ mantle.hex }} !important;
+  }
+
+  #viewGroup > radio[selected] {
+    background-color: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* About Zen */
+  #aboutDialogContainer {
+    background-color: #{{ base.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  #aboutDialogContainer .text-link {
+    color: #{{ palette[accent].hex }} !important;
+  }
+
+  #aboutDialogContainer #bottomBox {
+    background-color: #{{ mantle.hex }} !important;
+  }
+
+{%- if not flavor.dark %}
+
+  /* The "Zen Browser" title is a white image */
+  #aboutDialogContainer #rightBox {
+    position: relative;
+    background-image: none !important;
+  }
+
+  #aboutDialogContainer #rightBox::before {
+    content: "Zen Browser";
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    color: #{{ text.hex }};
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 44px;
+  }
+{%- endif %}
+
+  /* "example.org is now full screen" */
+  .pointerlockfswarning {
+    background-color: #{{ base.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  #sharing-warning-proceed-to-tab {
+    background-color: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  html#main-window,
+  html#main-window > body {
+    color: #{{ text.hex }} !important;
+  }
+
+  tooltip {
+    background-color: #{{ base.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  /* Link address shown at the bottom of the window */
+  #statuspanel-label {
+    background-color: #{{ base.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  /* Desktop notifications drawn by the browser */
+  #alertBox {
+    background-color: #{{ base.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  /* Extensions set their own badge color inline, so leave those alone */
+  .toolbarbutton-badge:not([style*="background"]) {
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* Set on the element, because these pick their own colors by type */
+  moz-badge {
+    --badge-background-color-filled: {{ green | mix(color=base, amount=0.2) | css_rgb }} !important;
+    --badge-text-color-filled: #{{ text.hex }} !important;
+    --badge-border-color-filled: #{{ green.hex }} !important;
+  }
+
+  moz-promo {
+    --promo-background-color: #{{ surface0.hex }} !important;
+    --promo-border-color: #{{ palette[accent].hex }} !important;
+    --promo-heading-text-color: #{{ text.hex }} !important;
+    --promo-message-text-color: #{{ text.hex }} !important;
+  }
+
+  menubar > menu {
+    color: #{{ text.hex }} !important;
+  }
+
+  #addon-progress-notification-progressmeter {
+    appearance: none !important;
+    background-color: #{{ surface0.hex }} !important;
+    border-color: #{{ surface2.hex }} !important;
+  }
+
+  #addon-progress-notification-progressmeter::-moz-progress-bar {
+    background-color: #{{ palette[accent].hex }} !important;
+  }
+
+  .sidebar-splitter {
+    background-color: #{{ mantle.hex }} !important;
+  }
+
+  window:root :is(menu, listheader) {
+    color: #{{ text.hex }} !important;
+  }
+
+  window:root listheader {
+    background-color: #{{ surface0.hex }} !important;
+  }
+
+  /* Panel controls that use the system's button colors */
+  #webRTC-selectSpeaker-richlistbox,
+  #identity-popup-remove-cert-exception,
+  #fullscreen-exit-button {
+    background-color: #{{ surface0.hex }} !important;
+    border-color: #{{ surface2.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  #full-page-translations-panel-translate-hint-action,
+  .PanelUI-profiler-button,
+  .identity-credential-list-item {
+    border-color: #{{ surface2.hex }} !important;
+  }
+
+  .subviewradio > .radio-check {
+    background-color: #{{ surface0.hex }} !important;
+    border-color: #{{ surface2.hex }} !important;
+  }
+
+  .subviewradio[selected] > .radio-check {
+    border-color: #{{ palette[accent].hex }} !important;
+  }
+
+  .trustpanel-graphic-inner {
+    background: #{{ surface0.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+  }
+
+  .tab-note-preview-container {
+    background-color: #{{ base.hex }} !important;
+  }
+
+  #zen-site-search-hint > kbd {
+    background-color: #{{ surface1.hex }} !important;
+    color: #{{ subtext1.hex }} !important;
+  }
+
+  ::placeholder {
+    color: #{{ subtext0.hex }} !important;
+    opacity: 1 !important;
+  }
+
+  /* Toggles in panels. Set on the element, because Zen redefines these on moz-toggle itself */
+  moz-toggle {
+    --toggle-background-color: #{{ surface0.hex }} !important;
+    --toggle-background-color-hover: #{{ surface1.hex }} !important;
+    --toggle-background-color-active: #{{ surface2.hex }} !important;
+    --toggle-border-color: #{{ overlay0.hex }} !important;
+    --toggle-dot-background-color: #{{ subtext0.hex }} !important;
+    --toggle-dot-background-color-hover: #{{ text.hex }} !important;
+    --toggle-dot-background-color-active: #{{ text.hex }} !important;
+    --toggle-background-color-pressed: #{{ palette[accent].hex }} !important;
+    --toggle-background-color-pressed-hover: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --toggle-background-color-pressed-active: {{ palette[accent] | add(hue=15) | css_rgb }} !important;
+    --toggle-dot-background-color-on-pressed: #{{ crust.hex }} !important;
   }
 
   #tabs-newtab-button,
@@ -240,6 +606,15 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
 
   #commonDialog {
     background-color: #{{ base.hex }} !important;
+  }
+
+  /* Text fields in prompts: passkey PIN, site sign-in, primary password.
+   * Dialogs paint these with --background-color-box, not --input-background-color
+   */
+  #commonDialog :is(#loginTextbox, #password1Textbox) {
+    --border-color: #{{ surface2.hex }} !important;
+    background-color: #{{ surface0.hex }} !important;
+    color: #{{ text.hex }} !important;
   }
 
   #zen-toast-container .zen-toast label,
@@ -461,15 +836,15 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
     color: #{{ crust.hex }} !important;
   }
 
-  /* Find bar checkboxes */
-  findbar checkbox .checkbox-check {
+  /* Checkboxes in the find bar and in separate windows */
+  :is(findbar, window:root) checkbox .checkbox-check {
     appearance: none !important;
     background-color: #{{ surface0.hex }} !important;
     border: 1px solid #{{ surface2.hex }} !important;
     border-radius: 4px !important;
   }
 
-  findbar checkbox[checked] .checkbox-check {
+  :is(findbar, window:root) checkbox[checked] .checkbox-check {
     -moz-context-properties: fill !important;
     fill: #{{ crust.hex }} !important;
     background: #{{ palette[accent].hex }} url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
