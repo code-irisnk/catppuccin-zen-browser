@@ -249,6 +249,16 @@ whiskers:
     }
   }
 
+  /* Images opened on their own, also used for the preview in Page Info */
+  @media not print {
+    @-moz-document media-document(image) {
+      :root {
+        background: #{{ base.hex }} !important;
+        color: #{{ text.hex }} !important;
+      }
+    }
+  }
+
   /* Checkboxes: palette background, accent when checked */
   @-moz-document url-prefix("about:") {
     input[type="checkbox"] {

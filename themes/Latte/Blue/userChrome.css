@@ -140,8 +140,12 @@
    * The main window's root is <html>, theirs is <window>
    */
   window:root {
-    background-color: #eff1f5 !important;
     color: #4c4f69 !important;
+  }
+
+  /* Zen's settings window needs a transparent root for its rounded corners */
+  window:root:not(#zen-settings-window) {
+    background-color: #eff1f5 !important;
   }
 
   window:root :is(tree, richlistbox) {
@@ -165,8 +169,10 @@
     border-color: #acb0be !important;
   }
 
-  /* Linux paints its own grey button over the background unless appearance is off */
-  window:root button:not(.ghost, .tree-columnpicker-button),
+  /* Linux paints its own grey button over the background unless appearance is off.
+   * Zen's own windows style their buttons themselves, many of them flat
+   */
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button:not(.ghost, .tree-columnpicker-button),
   button[part~="dialog-button"]:not(.ghost) {
     appearance: none !important;
     border-radius: 8px !important;
@@ -175,12 +181,12 @@
     color: #4c4f69 !important;
   }
 
-  window:root button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
   button[part~="dialog-button"]:not(.ghost, [disabled]):hover {
     background-color: #bcc0cc !important;
   }
 
-  window:root button[disabled] {
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button[disabled] {
     background-color: #e6e9ef !important;
     border-color: #ccd0da !important;
     color: #8c8fa1 !important;
@@ -246,11 +252,128 @@
   /* Page Info */
   #topBar {
     background-color: #e6e9ef !important;
+    border-bottom-color: #bcc0cc !important;
+  }
+
+  #permList,
+  #imagecontainerbox {
+    appearance: none !important;
+    background-color: #e6e9ef !important;
+    border-color: #bcc0cc !important;
+    color: #4c4f69 !important;
+  }
+
+  .permission {
+    border-bottom-color: #bcc0cc !important;
+  }
+
+  .permission:hover {
+    background-color: #ccd0da !important;
+    color: #4c4f69 !important;
+  }
+
+  /* An invisible drag handle, unlike the other splitters */
+  #mediaSplitter {
+    background-color: transparent !important;
+  }
+
+  #viewGroup > radio:not([selected]) {
+    color: #4c4f69 !important;
   }
 
   #viewGroup > radio[selected] {
     background-color: #1e66f5 !important;
     color: #dce0e8 !important;
+  }
+
+  /* Flat dialog buttons, which Linux would still paint grey */
+  button.ghost[part~="dialog-button"] {
+    appearance: none !important;
+    border-radius: 8px !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #4c4f69 !important;
+  }
+
+  button.ghost[part~="dialog-button"]:not([disabled]):hover {
+    background-color: #ccd0da !important;
+  }
+
+  /* Zen's own About window */
+  #zen-about-dialog {
+    --zen-about-text-color: #4c4f69 !important;
+    --zen-about-muted-color: #6c6f85 !important;
+    --zen-about-button-background: #ccd0da !important;
+    --zen-about-button-background-hover: #bcc0cc !important;
+    --zen-about-primary-background: #1e66f5 !important;
+    --zen-about-primary-color: #dce0e8 !important;
+    --zen-about-success-color: #40a02b !important;
+    --zen-about-warning-color: #df8e1d !important;
+  }
+
+  /* Boost editor */
+  #zenBoostWindow {
+    --zen-boosts-primary-background: #eff1f5 !important;
+    --zen-boosts-secondary-background: #e6e9ef !important;
+    --zen-boosts-footer-background: #e6e9ef !important;
+    --zen-boosts-primary-color: #4c4f69 !important;
+    --zen-boosts-secondary-color: #6c6f85 !important;
+    --zen-boosts-button-background: #ccd0da !important;
+    --zen-boosts-active-button-background: #1e66f5 !important;
+    --zen-boosts-active-button-hover-background: rgb(56, 119, 246) !important;
+    --zen-boosts-active-button-color: #dce0e8 !important;
+    --zen-boosts-back-button-hover-background: #bcc0cc !important;
+    --zen-boosts-magic-theme-background: #ccd0da !important;
+    --zen-boosts-magic-theme-active-background: #1e66f5 !important;
+    --zen-boosts-font-wrapper-background: #ccd0da !important;
+    --zen-boosts-primary-border-color: #ccd0da !important;
+    --zen-boosts-color-picker-background: #e6e9ef !important;
+    --zen-boosts-color-picker-pattern-color: #bcc0cc !important;
+  }
+
+  html#zenBoostWindow {
+    background-color: #eff1f5 !important;
+  }
+
+  #zenBoostWindow .mod-button[mode="blue"] {
+    --mod-button-c1: #1e66f5 !important;
+    --mod-button-c2: #1e66f5 !important;
+    color: #dce0e8 !important;
+  }
+
+  /* With no color picked, Zen turns the picker grey with a filter, palette included */
+  .zen-boost-color-picker-gradient.zen-boost-panel-disabled {
+    filter: none !important;
+  }
+
+  .zen-boost-color-picker-gradient.zen-boost-panel-disabled::before {
+    background: #bcc0cc !important;
+  }
+
+  /* Sharing and receiving a boost */
+  .zbs-dialog {
+    --text-color: #4c4f69 !important;
+    --zen-boosts-share-card-background: #eff1f5 !important;
+    --zen-boosts-share-name-underline-color: #9ca0b0 !important;
+    --zen-boosts-share-header-background: #e6e9ef !important;
+    --zen-boosts-share-header-border-color: #ccd0da !important;
+    --zen-boosts-share-header-color: #6c6f85 !important;
+    --zen-boosts-share-signature-outline-color: #bcc0cc !important;
+    --zen-boosts-share-footer-background: #e6e9ef !important;
+    --zen-boosts-share-footer-outline-color: #ccd0da !important;
+    --zen-boosts-share-info-button-hover-background: #ccd0da !important;
+    --zen-boosts-share-info-button-active-background: #bcc0cc !important;
+    --zen-boosts-share-pane-buttons-hover-background: #bcc0cc !important;
+    --zen-boosts-share-favicon-background: #e6e9ef !important;
+    --zen-boosts-share-favicon-outline-color: #bcc0cc !important;
+    --zen-boosts-share-favicon-border-color: #eff1f5 !important;
+    --zen-boosts-share-pane-background: #e6e9ef !important;
+    --zen-boosts-share-pane-outline-color: #ccd0da !important;
+    --zen-boosts-share-surface-background: #e6e9ef !important;
+    --zen-boosts-share-surface-muted-background: #ccd0da !important;
+    --zen-boosts-share-surface-color: #6c6f85 !important;
+    --zen-boosts-share-ink: #4c4f69 !important;
+    --zen-boosts-share-separator-background: #bcc0cc !important;
   }
 
   /* About Zen */
@@ -870,8 +993,8 @@
   /* Settings window */
   :root {
     --zen-settings-background: #eff1f5 !important;
-    --zen-settings-sidebar-background: #e6e9ef !important;
-    --zen-settings-sidebar-translucent-background: #e6e9ef !important;
+    --zen-settings-sidebar-background: #eff1f5 !important;
+    --zen-settings-sidebar-translucent-background: #eff1f5 !important;
     --zen-settings-main-mica-background: #eff1f5 !important;
     --zen-settings-sticky-background: #e6e9ef !important;
     --zen-settings-card-background: #e6e9ef !important;
@@ -896,6 +1019,7 @@
   }
 
   .zen-settings-category[aria-selected="true"] {
+    font-weight: 600 !important;
     color: #1e66f5 !important;
   }
 

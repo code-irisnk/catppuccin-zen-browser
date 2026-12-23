@@ -155,8 +155,12 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
    * The main window's root is <html>, theirs is <window>
    */
   window:root {
-    background-color: #{{ base.hex }} !important;
     color: #{{ text.hex }} !important;
+  }
+
+  /* Zen's settings window needs a transparent root for its rounded corners */
+  window:root:not(#zen-settings-window) {
+    background-color: #{{ base.hex }} !important;
   }
 
   window:root :is(tree, richlistbox) {
@@ -180,8 +184,10 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
     border-color: #{{ surface2.hex }} !important;
   }
 
-  /* Linux paints its own grey button over the background unless appearance is off */
-  window:root button:not(.ghost, .tree-columnpicker-button),
+  /* Linux paints its own grey button over the background unless appearance is off.
+   * Zen's own windows style their buttons themselves, many of them flat
+   */
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button:not(.ghost, .tree-columnpicker-button),
   button[part~="dialog-button"]:not(.ghost) {
     appearance: none !important;
     border-radius: 8px !important;
@@ -190,12 +196,12 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
     color: #{{ text.hex }} !important;
   }
 
-  window:root button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button:not(.ghost, .tree-columnpicker-button, [disabled]):hover,
   button[part~="dialog-button"]:not(.ghost, [disabled]):hover {
     background-color: #{{ surface1.hex }} !important;
   }
 
-  window:root button[disabled] {
+  window:root:not(#zen-settings-window, #zen-about-dialog, #zenBoostShareDialog, #zenBoostReceiveDialog) button[disabled] {
     background-color: #{{ mantle.hex }} !important;
     border-color: #{{ surface0.hex }} !important;
     color: #{{ overlay1.hex }} !important;
@@ -261,11 +267,128 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
   /* Page Info */
   #topBar {
     background-color: #{{ mantle.hex }} !important;
+    border-bottom-color: #{{ surface1.hex }} !important;
+  }
+
+  #permList,
+  #imagecontainerbox {
+    appearance: none !important;
+    background-color: #{{ mantle.hex }} !important;
+    border-color: #{{ surface1.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  .permission {
+    border-bottom-color: #{{ surface1.hex }} !important;
+  }
+
+  .permission:hover {
+    background-color: #{{ surface0.hex }} !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  /* An invisible drag handle, unlike the other splitters */
+  #mediaSplitter {
+    background-color: transparent !important;
+  }
+
+  #viewGroup > radio:not([selected]) {
+    color: #{{ text.hex }} !important;
   }
 
   #viewGroup > radio[selected] {
     background-color: #{{ palette[accent].hex }} !important;
     color: #{{ crust.hex }} !important;
+  }
+
+  /* Flat dialog buttons, which Linux would still paint grey */
+  button.ghost[part~="dialog-button"] {
+    appearance: none !important;
+    border-radius: 8px !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #{{ text.hex }} !important;
+  }
+
+  button.ghost[part~="dialog-button"]:not([disabled]):hover {
+    background-color: #{{ surface0.hex }} !important;
+  }
+
+  /* Zen's own About window */
+  #zen-about-dialog {
+    --zen-about-text-color: #{{ text.hex }} !important;
+    --zen-about-muted-color: #{{ subtext0.hex }} !important;
+    --zen-about-button-background: #{{ surface0.hex }} !important;
+    --zen-about-button-background-hover: #{{ surface1.hex }} !important;
+    --zen-about-primary-background: #{{ palette[accent].hex }} !important;
+    --zen-about-primary-color: #{{ crust.hex }} !important;
+    --zen-about-success-color: #{{ green.hex }} !important;
+    --zen-about-warning-color: #{{ yellow.hex }} !important;
+  }
+
+  /* Boost editor */
+  #zenBoostWindow {
+    --zen-boosts-primary-background: #{{ base.hex }} !important;
+    --zen-boosts-secondary-background: #{{ mantle.hex }} !important;
+    --zen-boosts-footer-background: #{{ mantle.hex }} !important;
+    --zen-boosts-primary-color: #{{ text.hex }} !important;
+    --zen-boosts-secondary-color: #{{ subtext0.hex }} !important;
+    --zen-boosts-button-background: #{{ surface0.hex }} !important;
+    --zen-boosts-active-button-background: #{{ palette[accent].hex }} !important;
+    --zen-boosts-active-button-hover-background: {{ palette[accent] | add(lightness=5) | css_rgb }} !important;
+    --zen-boosts-active-button-color: #{{ crust.hex }} !important;
+    --zen-boosts-back-button-hover-background: #{{ surface1.hex }} !important;
+    --zen-boosts-magic-theme-background: #{{ surface0.hex }} !important;
+    --zen-boosts-magic-theme-active-background: #{{ palette[accent].hex }} !important;
+    --zen-boosts-font-wrapper-background: #{{ surface0.hex }} !important;
+    --zen-boosts-primary-border-color: #{{ surface0.hex }} !important;
+    --zen-boosts-color-picker-background: #{{ mantle.hex }} !important;
+    --zen-boosts-color-picker-pattern-color: #{{ surface1.hex }} !important;
+  }
+
+  html#zenBoostWindow {
+    background-color: #{{ base.hex }} !important;
+  }
+
+  #zenBoostWindow .mod-button[mode="blue"] {
+    --mod-button-c1: #{{ palette[accent].hex }} !important;
+    --mod-button-c2: #{{ palette[accent].hex }} !important;
+    color: #{{ crust.hex }} !important;
+  }
+
+  /* With no color picked, Zen turns the picker grey with a filter, palette included */
+  .zen-boost-color-picker-gradient.zen-boost-panel-disabled {
+    filter: none !important;
+  }
+
+  .zen-boost-color-picker-gradient.zen-boost-panel-disabled::before {
+    background: #{{ surface1.hex }} !important;
+  }
+
+  /* Sharing and receiving a boost */
+  .zbs-dialog {
+    --text-color: #{{ text.hex }} !important;
+    --zen-boosts-share-card-background: #{{ base.hex }} !important;
+    --zen-boosts-share-name-underline-color: #{{ overlay0.hex }} !important;
+    --zen-boosts-share-header-background: #{{ mantle.hex }} !important;
+    --zen-boosts-share-header-border-color: #{{ surface0.hex }} !important;
+    --zen-boosts-share-header-color: #{{ subtext0.hex }} !important;
+    --zen-boosts-share-signature-outline-color: #{{ surface1.hex }} !important;
+    --zen-boosts-share-footer-background: #{{ mantle.hex }} !important;
+    --zen-boosts-share-footer-outline-color: #{{ surface0.hex }} !important;
+    --zen-boosts-share-info-button-hover-background: #{{ surface0.hex }} !important;
+    --zen-boosts-share-info-button-active-background: #{{ surface1.hex }} !important;
+    --zen-boosts-share-pane-buttons-hover-background: #{{ surface1.hex }} !important;
+    --zen-boosts-share-favicon-background: #{{ mantle.hex }} !important;
+    --zen-boosts-share-favicon-outline-color: #{{ surface1.hex }} !important;
+    --zen-boosts-share-favicon-border-color: #{{ base.hex }} !important;
+    --zen-boosts-share-pane-background: #{{ mantle.hex }} !important;
+    --zen-boosts-share-pane-outline-color: #{{ surface0.hex }} !important;
+    --zen-boosts-share-surface-background: #{{ mantle.hex }} !important;
+    --zen-boosts-share-surface-muted-background: #{{ surface0.hex }} !important;
+    --zen-boosts-share-surface-color: #{{ subtext0.hex }} !important;
+    --zen-boosts-share-ink: #{{ text.hex }} !important;
+    --zen-boosts-share-separator-background: #{{ surface1.hex }} !important;
   }
 
   /* About Zen */
@@ -888,8 +1011,8 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
   /* Settings window */
   :root {
     --zen-settings-background: #{{ base.hex }} !important;
-    --zen-settings-sidebar-background: #{{ mantle.hex }} !important;
-    --zen-settings-sidebar-translucent-background: #{{ mantle.hex }} !important;
+    --zen-settings-sidebar-background: #{{ base.hex }} !important;
+    --zen-settings-sidebar-translucent-background: #{{ base.hex }} !important;
     --zen-settings-main-mica-background: #{{ base.hex }} !important;
     --zen-settings-sticky-background: #{{ mantle.hex }} !important;
     --zen-settings-card-background: #{{ mantle.hex }} !important;
@@ -914,6 +1037,7 @@ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' heigh
   }
 
   .zen-settings-category[aria-selected="true"] {
+    font-weight: 600 !important;
     color: #{{ palette[accent].hex }} !important;
   }
 
