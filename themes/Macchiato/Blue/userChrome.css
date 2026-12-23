@@ -451,12 +451,34 @@
     appearance: none !important;
     background-color: #363a4f !important;
     border: 1px solid #5b6078 !important;
+    border-radius: 4px !important;
   }
 
   findbar checkbox[checked] .checkbox-check {
-    background-color: #8aadf4 !important;
-    border-color: #8aadf4 !important;
+    -moz-context-properties: fill !important;
     fill: #181926 !important;
+    background: #8aadf4 url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+    border-color: #8aadf4 !important;
+  }
+
+  /* Middle-click scroll marker: Zen puts the arrows in the panel background variable
+   * overridden above, and its own arrows are too dark for the dark flavors */
+  .autoscroller {
+    --autoscroll-background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M8 4l3-3 3 3M8 18l3 3 3-3M4 8l-3 3 3 3M18 8l3 3-3 3' fill='none' stroke='%23cad3f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='11' cy='11' r='2' fill='%23cad3f5'/></svg>") !important;
+    --panel-background-color: #24273a no-repeat center var(--autoscroll-background-image) !important;
+  }
+
+  .autoscroller[scrolldir="NS"] {
+    --autoscroll-background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M8 4l3-3 3 3M8 18l3 3 3-3' fill='none' stroke='%23cad3f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='11' cy='11' r='2' fill='%23cad3f5'/></svg>") !important;
+  }
+
+  .autoscroller[scrolldir="EW"] {
+    --autoscroll-background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M4 8l-3 3 3 3M18 8l3 3-3 3' fill='none' stroke='%23cad3f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='11' cy='11' r='2' fill='%23cad3f5'/></svg>") !important;
+  }
+
+  /* The `*` rule above also matches inside panels, hiding the value set on the panel itself */
+  slot[part="content"] {
+    --panel-background-color: inherit !important;
   }
 
   /* Little Zen: "Open in" button and first-run notice */

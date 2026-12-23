@@ -7,6 +7,11 @@ whiskers:
   filename: "themes/{{ flavor.identifier | capitalize}}/{{ accent | capitalize }}/userChrome.css"
 ---
 {%- set palette = flavor.colors -%}
+{%- set vertical_arrows = "M8 4l3-3 3 3M8 18l3 3 3-3" -%}
+{%- set horizontal_arrows = "M4 8l-3 3 3 3M18 8l3 3-3 3" -%}
+{%- macro autoscroll_icon(color, arrows) -%}
+url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='{{ arrows }}' fill='none' stroke='%23{{ color }}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='11' cy='11' r='2' fill='%23{{ color }}'/></svg>")
+{%- endmacro -%}
 
 /* Catppuccin {{flavor.identifier | capitalize}} {{accent | capitalize}} userChrome.css*/
 
@@ -461,12 +466,34 @@ whiskers:
     appearance: none !important;
     background-color: #{{ surface0.hex }} !important;
     border: 1px solid #{{ surface2.hex }} !important;
+    border-radius: 4px !important;
   }
 
   findbar checkbox[checked] .checkbox-check {
-    background-color: #{{ palette[accent].hex }} !important;
-    border-color: #{{ palette[accent].hex }} !important;
+    -moz-context-properties: fill !important;
     fill: #{{ crust.hex }} !important;
+    background: #{{ palette[accent].hex }} url("chrome://global/skin/icons/check.svg") center / 12px no-repeat !important;
+    border-color: #{{ palette[accent].hex }} !important;
+  }
+
+  /* Middle-click scroll marker: Zen puts the arrows in the panel background variable
+   * overridden above, and its own arrows are too dark for the dark flavors */
+  .autoscroller {
+    --autoscroll-background-image: {{ self::autoscroll_icon(color=text.hex, arrows=vertical_arrows ~ horizontal_arrows) }} !important;
+    --panel-background-color: #{{ base.hex }} no-repeat center var(--autoscroll-background-image) !important;
+  }
+
+  .autoscroller[scrolldir="NS"] {
+    --autoscroll-background-image: {{ self::autoscroll_icon(color=text.hex, arrows=vertical_arrows) }} !important;
+  }
+
+  .autoscroller[scrolldir="EW"] {
+    --autoscroll-background-image: {{ self::autoscroll_icon(color=text.hex, arrows=horizontal_arrows) }} !important;
+  }
+
+  /* The `*` rule above also matches inside panels, hiding the value set on the panel itself */
+  slot[part="content"] {
+    --panel-background-color: inherit !important;
   }
 
   /* Little Zen: "Open in" button and first-run notice */
